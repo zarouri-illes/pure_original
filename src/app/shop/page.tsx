@@ -72,8 +72,8 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         <ScratchMark className="pointer-events-none absolute right-20 top-10 hidden h-10 w-40 rotate-12 opacity-20 sm:block" />
         <div className="relative">
           <StarBurstMark className="pointer-events-none absolute -left-10 top-8 h-12 w-12 -rotate-12 opacity-70" />
-          <p className="eyebrow">the whole rack</p>
-          <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">SHOP ALL</h1>
+          <p className="eyebrow">el rack kamel</p>
+          <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">CHRI KOULCH</h1>
           <p className="mt-4 max-w-xl text-sm text-muted">
             Every piece is hand-picked. Most are one-of-one — if you love it, don&apos;t wait.
           </p>

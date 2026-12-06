@@ -258,7 +258,7 @@ export default async function HomePage() {
       <section className="site-container relative py-6 sm:py-10">
         <GraffitiCluster variant="spray" className="-left-8 top-0 h-36 w-36 opacity-60" />
         <StampMark label="HAND PICKED" className="absolute right-4 top-8 hidden rotate-6 md:block" />
-        <SectionHeading eyebrow="the good stuff" title={home.featuredTitle} text={home.featuredText} href="/collection/curated-drops" linkLabel="THE COLLECTION" />
+        <SectionHeading eyebrow="the good stuff" title={home.featuredTitle} text={home.featuredText} href="/collection/curated-drops" linkLabel="CHOUF L'COLLECTION" />
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4">
           {featured.products.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
@@ -285,7 +285,7 @@ export default async function HomePage() {
             <div className="tape absolute -bottom-4 right-6 h-10 w-28 rotate-6" />
             <RevealTag className="absolute -bottom-8 left-4 sm:left-10" rotate={-4}>
               <div className="paper-panel px-5 py-3 shadow-xl">
-                <p className="hand text-2xl text-ink">no two the same.</p>
+                <p className="hand text-2xl text-ink">makach kifha.</p>
               </div>
             </RevealTag>
             <StarBurstMark className="pointer-events-none absolute -left-4 bottom-16 h-14 w-14 rotate-12 text-mustard opacity-80" />
@@ -316,7 +316,7 @@ export default async function HomePage() {
           <ScribbleMark className="absolute bottom-3 left-1/3 h-8 w-36 opacity-25" />
           <div>
             <p className="eyebrow">{home.socialTitle}</p>
-            <h2 className="display mt-2 text-3xl sm:text-4xl">FOLLOW THE RACK</h2>
+            <h2 className="display mt-2 text-3xl sm:text-4xl">TABE3 L&apos;RACK</h2>
             <p className="mt-3 max-w-lg text-sm text-muted">{home.socialText}</p>
           </div>
           <a href={store.social.instagram} target="_blank" rel="noopener noreferrer" className="btn-primary relative">

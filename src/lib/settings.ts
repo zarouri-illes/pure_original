@@ -72,7 +72,7 @@ export const defaultStore: StoreSettings = {
   codEnabled: true,
   onlinePaymentsEnabled: false,
   paymentNote:
-    "El khlas 3and la livraison kayen. El paiement en ligne yji men ba3d ki netkeblo 3and fournisseur.",
+    "Cash on delivery is currently available. Online payment will be enabled once a payment provider is connected.",
   lowStockThreshold: 3,
   orderNumberPrefix: "PO",
   shippingFlatRate: 800,
@@ -85,7 +85,7 @@ export const defaultStore: StoreSettings = {
   },
   footer: {
     description:
-      "Frip w vintage mkhayra b l3aql. 9at3 wa7da b sif, mkhayerin b l3aql bach t3awed telbeshom.",
+      "Curated thrift and vintage clothing. One-of-one pieces, hand-picked and made to be worn again.",
     shopTitle: "CHRI",
     helpTitle: "M3AWNA",
     legalTitle: "L9ANOUN",
