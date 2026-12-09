@@ -14,7 +14,6 @@ export default async function ContactPage() {
     { icon: MapPin, label: "Find us", value: settings.address },
     { icon: Clock, label: "Hours", value: settings.businessHours },
   ];
-
   return (
     <ContentLayout label="Contact" title="LET'S TALK" intro="Questions about sizing, a piece, or an order? We're always happy to help.">
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
@@ -38,9 +37,9 @@ export default async function ContactPage() {
           <div className="surface-card p-6">
             <h2 className="display text-xl">QUICK LINKS</h2>
             <div className="mt-4 flex flex-col gap-2 text-sm text-muted">
-              <a href="/faq" className="hover:text-mustard">Frequently asked questions</a>
-              <a href="/shipping-returns" className="hover:text-mustard">Shipping & returns</a>
-              <Link href="/account/orders" className="hover:text-mustard">Track an order</Link>
+              <Link href="/faq" className="hover:text-mustard">Frequently asked questions</Link>
+              <Link href="/shipping-returns" className="hover:text-mustard">Shipping & returns</Link>
+              <Link href="/shop" className="hover:text-mustard">Shop the rack</Link>
             </div>
           </div>
         </aside>

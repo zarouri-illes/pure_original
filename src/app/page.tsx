@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowDown, Sparkles } from "lucide-react";
-import { prisma } from "@/lib/db";
 import { getCategories, getProducts } from "@/lib/products";
 import { getHomeSettings, getStoreSettings } from "@/lib/settings";
 import { ProductCard } from "@/components/store/ProductCard";
@@ -102,12 +101,12 @@ export default async function HomePage() {
 
             <MotionFade delay={0.62}>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={home.hero.ctaHref} className="btn-primary group text-sm">
-                  {home.hero.ctaLabel}
+                <Link href={(home.hero.primaryCta?.href || '/shop')} className="btn-primary group text-sm">
+                  {(home.hero.primaryCta?.label || 'CHRI')}
                   <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link href={home.hero.secondaryHref} className="btn-outline text-sm">
-                  {home.hero.secondaryLabel}
+                <Link href={(home.hero.secondaryCta?.href || '/collection/new-arrivals')} className="btn-outline text-sm">
+                  {(home.hero.secondaryCta?.label || 'JDED')}
                 </Link>
               </div>
             </MotionFade>
@@ -178,8 +177,8 @@ export default async function HomePage() {
         <SprayDots className="absolute -left-6 bottom-10 h-24 w-24 opacity-60" count={6} />
         <SectionHeading
           eyebrow="just landed"
-          title={home.newArrivalsTitle}
-          text={home.newArrivalsText}
+          title={"JDED F EL RACK"}
+          text={"Fresh pieces, hand-picked. Once they're gone, they're gone."}
           href="/shop?sort=newest"
           linkLabel="SHOP ALL"
         />
@@ -193,7 +192,7 @@ export default async function HomePage() {
       <section className="relative border-y border-line bg-charcoal py-16 sm:py-20">
         <ScratchMark className="pointer-events-none absolute right-0 top-4 h-16 w-64 rotate-12 opacity-10" />
         <div className="site-container relative">
-          <SectionHeading eyebrow="pick your lane" title={home.categoriesTitle} text={home.categoriesText} href="/shop" linkLabel="ALL PIECES" />
+          <SectionHeading eyebrow="pick your lane" title={home.categoriesTitle} text={"Pick a lane. Every piece is one of one."} href="/shop" linkLabel="ALL PIECES" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4">
             {categories.map((category, index) => (
               <Link
@@ -217,7 +216,7 @@ export default async function HomePage() {
                     <ChalkCircleMark className="absolute -left-3 -top-3 h-10 w-16 -rotate-6 opacity-0 transition-all duration-300 group-hover:opacity-90" />
                   </div>
                   <h3 className="display text-lg leading-none text-chalk transition-colors group-hover:text-mustard sm:text-xl">{category.name}</h3>
-                  <p className="mt-1 text-[10px] uppercase tracking-wider text-muted">{category._count.products} pieces</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-wider text-muted">{Number(((category as unknown) as { _count?: { products?: number } })._count?.products ?? 0)} pieces</p>
                 </div>
                 <StarBurstMark className="absolute right-2 top-2 h-8 w-8 -rotate-12 opacity-0 transition-all duration-300 group-hover:rotate-12 group-hover:opacity-90" />
               </Link>
@@ -246,8 +245,8 @@ export default async function HomePage() {
               </div>
               <div className="relative shrink-0">
                 <SprayCanMark className="pointer-events-none absolute -left-16 -top-10 hidden h-24 w-20 -rotate-12 text-ink/25 md:block" />
-                <Link href={home.promo.ctaHref} className="btn-dark relative text-sm">
-                  {home.promo.ctaLabel} <ArrowRight size={16} />
+                <Link href={(home.promo.ctaHref || '/shop')} className="btn-dark relative text-sm">
+                  {(home.promo.ctaLabel || 'CHOUF')} <ArrowRight size={16} />
                 </Link>
               </div>
             </div>
@@ -303,7 +302,7 @@ export default async function HomePage() {
               ))}
             </div>
             <Link href="/about" className="btn-outline mt-8">
-              {home.storyLinkLabel} <ArrowRight size={16} />
+              {home.storyCta.label} <ArrowRight size={16} />
             </Link>
           </div>
         </div>

@@ -1,12 +1,4 @@
-import type { Category, Product, ProductImage, ProductVariant } from "@prisma/client";
-
-export type ProductWithRelations = Product & {
-  images: ProductImage[];
-  variants: ProductVariant[];
-  category: Category | null;
-};
-
-export type ActionResult = {
-  ok: boolean;
-  message: string;
+export type CartLine = {
+  id: string; productId: string; productName: string; productSlug: string; image: string; variantName: string | null;
+  quantity: number; unitPrice: number; lineTotal: number; stock: number; available: boolean;
 };
