@@ -21,7 +21,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [categories, settings] = await Promise.all([getCategories(), getStoreSettings()]);
   return (
     <html lang={settings.locale}>
-      <body className="min-h-screen bg-ink text-chalk">
+      <body className="min-h-screen bg-ink text-chalk overflow-x-hidden">
         <ToastProvider>
           <IntroOverlay />
           <ChalkProgress />
