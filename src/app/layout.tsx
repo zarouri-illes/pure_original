@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Header } from "@/components/store/Header";
-import { Footer } from "@/components/store/Footer";
-import { ToastProvider } from "@/components/providers/ToastProvider";
-import { IntroOverlay } from "@/components/store/IntroOverlay";
-import { ChalkProgress } from "@/components/brand/ChalkAnimations";
-import { getCategories } from "@/lib/products";
 import { getStoreSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
@@ -18,19 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [categories, settings] = await Promise.all([getCategories(), getStoreSettings()]);
+  const settings = await getStoreSettings();
   return (
     <html lang={settings.locale}>
-      <body className="min-h-screen bg-ink text-chalk overflow-x-hidden">
-        <ToastProvider>
-          <IntroOverlay />
-          <ChalkProgress />
-          <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[300] focus:bg-mustard focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
-          <Header initialCount={0} categories={categories.map((c) => ({ name: c.name, slug: c.slug }))} />
-          <main id="main" className="min-h-[50vh]">{children}</main>
-          <Footer />
-        </ToastProvider>
-      </body>
+      <body className="min-h-screen bg-ink text-chalk overflow-x-hidden">{children}</body>
     </html>
   );
 }

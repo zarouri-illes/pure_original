@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { getProducts, mockProducts } from "@/lib/products";
-import { formatMoney, parseTags, cn } from "@/lib/utils";
+import { mockProducts } from "@/lib/products";
+import { formatMoney, cn } from "@/lib/utils";
 import Image from "next/image";
 import { Plus, Search, Filter, MoreHorizontal } from "lucide-react";
 import { useState } from "react";

@@ -28,7 +28,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = await getRelatedProducts(product.id, product.categoryId);
 
   return (
-    <div className="site-container pb-12">
+    <div className="site-container pb-16">
       <Breadcrumbs
         items={[
           { label: "CHRI", href: "/shop" },
@@ -37,13 +37,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         ]}
       />
 
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-        <ProductGallery images={product.images} name={product.name} />
+      <div className="grid items-start gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <div className="lg:sticky lg:top-24">
+          <ProductGallery images={product.images} name={product.name} />
+        </div>
         <ProductPurchase product={product} saved={false} />
       </div>
 
       {related.length > 0 && (
-        <section className="mt-20">
+        <section className="mt-20 sm:mt-24">
           <SectionHeading eyebrow="kamel el look" title="T9DER T3EJBEK" href="/shop" linkLabel="CHRI KOULCH" />
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4">
             {related.map((p, index) => <ProductCard key={p.id} product={p} index={index} />)}

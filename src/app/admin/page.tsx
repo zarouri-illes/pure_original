@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { getProducts, mockProducts } from "@/lib/products";
-import { getStoreSettings } from "@/lib/settings";
+import { getProducts } from "@/lib/products";
 import { formatMoney, formatDate, cn } from "@/lib/utils";
-import { BarChart3, Package, ShoppingCart, Users, TrendingUp, Clock } from "lucide-react";
+import { Package, ShoppingCart, Users, TrendingUp } from "lucide-react";
 import Image from "next/image";
 
 const statCards = [
@@ -13,7 +12,7 @@ const statCards = [
 ];
 
 export default async function AdminDashboardPage() {
-  const [products, settings] = await Promise.all([getProducts({ perPage: 5 }), getStoreSettings()]);
+  const products = await getProducts({ perPage: 5 });
   const recentOrders = [
     { id: "o1", number: "PO-20261206-0001", customer: "Demo Customer", total: 12900, status: "DELIVERED", date: "2026-12-01T10:00:00Z" },
     { id: "o2", number: "PO-20261206-0002", customer: "Walk-in Client", total: 6900, status: "PENDING", date: "2026-12-05T10:00:00Z" },

@@ -2,8 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
-import { LayoutDashboard, Package, ShoppingCart, Users, Settings, CreditCard, BarChart, LogOut } from "lucide-react";
+import { useState } from "react";
+import {
+  LayoutDashboard,
+  Package,
+  ShoppingCart,
+  Users,
+  Settings,
+  LogOut,
+  Menu,
+  X,
+  Store,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -16,50 +26,94 @@ const navItems = [
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) setCollapsed(true);
-  }, []);
+  const isActive = (href: string) =>
+    href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
 
   return (
-    <div className="min-h-screen bg-ink text-chalk">
-      <aside className={`fixed inset-y-0 left-0 z-40 w-60 border-r border-line transform transition-transform duration-300 ${collapsed ? "-translate-x-full" : "translate-x-0"} lg:relative lg:translate-x-0 lg:${collapsed ? "-translate-x-full w-16" : ""}`}>
-        <div className="flex h-16 items-center justify-between border-b border-line bg-charcoal px-4">
-          <Link href="/admin" className="flex items-center gap-2 font-display font-bold tracking-wider text-mustard">
-            <span className="text-xl">P_O</span>
-            {!collapsed && <span className="text-[11px] uppercase tracking-[0.18em]">ADMIN</span>}
+    <div className="min-h-screen bg-ink text-chalk lg:flex">
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-charcoal px-4 lg:hidden">
+        <Link href="/admin" className="flex items-center gap-2">
+          <span className="font-display text-lg font-bold tracking-wider text-mustard">P_O</span>
+          <span className="text-[10px] uppercase tracking-[0.18em] text-muted">Admin</span>
+        </Link>
+        <button
+          onClick={() => setOpen(true)}
+          className="flex h-9 w-9 items-center justify-center border border-line text-chalk hover:text-mustard"
+          aria-label="Open admin menu"
+        >
+          <Menu size={18} />
+        </button>
+      </header>
+
+      {open && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
+
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-line bg-charcoal transition-transform duration-300 lg:static lg:z-0 lg:translate-x-0",
+          open ? "translate-x-0" : "-translate-x-full",
+        )}
+      >
+        <div className="flex h-16 items-center justify-between border-b border-line px-4">
+          <Link href="/admin" className="flex items-center gap-2">
+            <span className="font-display text-xl font-bold tracking-wider text-mustard">P_O</span>
+            <span className="text-[11px] uppercase tracking-[0.18em] text-muted">Admin</span>
           </Link>
-          <button onClick={() => setCollapsed((v) => !v)} className="p-2 hover:bg-surface rounded text-chalk/80 lg:hidden" aria-label="Toggle sidebar">
-            {collapsed ? "<" : ">"}
+          <button
+            onClick={() => setOpen(false)}
+            className="flex h-8 w-8 items-center justify-center text-chalk/70 hover:text-mustard lg:hidden"
+            aria-label="Close admin menu"
+          >
+            <X size={18} />
           </button>
         </div>
-        <nav className="py-4 space-y-1">
+
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Admin navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const active = pathname === item.href;
+            const active = isActive(item.href);
             return (
-              <Link key={item.href} href={item.href} className={cn("flex items-center gap-3 px-4 py-3 text-sm font-bold uppercase tracking-[0.12em] transition-colors", active ? "bg-mustard text-ink" : "text-chalk/60 hover:text-mustard hover:bg-charcoal/50")}>
-                <Icon size={16} />
-                {!collapsed && <span>{item.label}</span>}
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 rounded px-3 py-2.5 text-sm font-bold uppercase tracking-[0.1em] transition-colors",
+                  active
+                    ? "bg-mustard text-ink"
+                    : "text-chalk/60 hover:bg-surface hover:text-mustard",
+                )}
+              >
+                <Icon size={17} />
+                <span>{item.label}</span>
               </Link>
             );
           })}
-          <div className="mt-8 border-t border-line pt-4">
-            <button className="flex items-center gap-3 px-4 py-3 text-sm font-bold uppercase tracking-[0.12em] text-danger hover:bg-charcoal/50 transition-colors">
-              <LogOut size={16} />
-              <span>LOG OUT</span>
-            </button>
-          </div>
         </nav>
+
+        <div className="space-y-1 border-t border-line p-3">
+          <Link
+            href="/"
+            className="flex items-center gap-3 rounded px-3 py-2.5 text-sm font-bold uppercase tracking-[0.1em] text-chalk/60 transition-colors hover:bg-surface hover:text-mustard"
+          >
+            <Store size={17} />
+            <span>View store</span>
+          </Link>
+          <button className="flex w-full items-center gap-3 rounded px-3 py-2.5 text-sm font-bold uppercase tracking-[0.1em] text-danger transition-colors hover:bg-danger/10">
+            <LogOut size={17} />
+            <span>Log out</span>
+          </button>
+        </div>
       </aside>
 
-      {collapsed && (
-        <div className="fixed inset-y-0 left-0 z-40 bg-black/40 backdrop-blur lg:hidden" onClick={() => setCollapsed(false)} />
-      )}
-
-      <div className={`lg:pl-60 lg:${collapsed ? "pl-16" : ""} p-4 sm:p-6 lg:p-8`}>
-        {children}
+      <div className="min-w-0 flex-1">
+        <div className="p-4 sm:p-6 lg:p-8">{children}</div>
       </div>
     </div>
   );
