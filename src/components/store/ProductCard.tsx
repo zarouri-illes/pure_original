@@ -29,23 +29,23 @@ export function ProductCard({ product, index = 0, saved = false }: { product: Pr
     e.preventDefault();
     e.stopPropagation();
     if (soldOut) return;
-    toast("Demo frontend only — cart ma kayench backend.", "error");
+    toast("Demo frontend only — cart isn't connected to a backend yet.", "error");
   }
   function toggleFavorite(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
     setIsSaved((v) => !v);
-    toast("Demo frontend only — wishlist ma tet7afech.", "error");
+    toast("Demo frontend only — wishlist isn't saved yet.", "error");
   }
 
   return (
     <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.35) }} className="group">
-      <Link href={`/product/${product.slug}`} className="block">
-        <div className="poster-card relative aspect-[3/4] overflow-hidden bg-concrete">
-          <Image src={image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className={cn("object-cover transition duration-700 group-hover:scale-[1.04]", hover !== image && "group-hover:opacity-0")} />
-          {hover !== image && <Image src={hover} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover opacity-0 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100" />}
+      <Link href={`/product/${product.slug}`} className="block transition-transform duration-300 group-hover:-translate-y-1">
+        <div className="poster-card relative aspect-[3/4] overflow-hidden border border-line bg-concrete transition-shadow duration-300 group-hover:shadow-[6px_6px_0_rgba(245,185,0,0.22)]">
+          <Image src={image} alt={product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className={cn("object-cover transition duration-700 group-hover:scale-[1.04]", hover !== image && "group-hover:opacity-0", soldOut && "grayscale")} />
+          {hover !== image && <Image src={hover} alt="" fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className={cn("object-cover opacity-0 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100", soldOut && "grayscale")} />}
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          <span className={cn("absolute left-2 top-2 z-20 yellow-strip px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-ink transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105", soldOut && "opacity-90")}>{label}</span>
+          <span className={cn("absolute left-2 top-2 z-20 px-2.5 py-1 text-[9px] font-black uppercase tracking-wider transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105", soldOut ? "bg-danger text-chalk" : "yellow-strip text-ink")}>{label}</span>
           {discount && !soldOut && <span className="absolute left-2 top-10 z-20 bg-danger px-2 py-1 text-[9px] font-black uppercase tracking-wider text-chalk">-{discount}%</span>}
           <button onClick={toggleFavorite} aria-label="Save" className="absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center bg-ink/80 text-chalk backdrop-blur-sm transition-colors hover:text-mustard">
             <Heart size={16} className={cn(isSaved && "fill-mustard text-mustard")} />
@@ -55,17 +55,18 @@ export function ProductCard({ product, index = 0, saved = false }: { product: Pr
           <svg viewBox="0 0 220 120" fill="none" className="pointer-events-none absolute inset-x-6 bottom-10 z-10 h-20 text-mustard opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-70" aria-hidden="true">
             <path d="M110 12c48-3 88 12 96 42 8 31-30 54-88 58-57 4-104-12-108-42C6 40 48 16 104 13c26-2 50 2 66 11" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
           </svg>
-          <div className="absolute inset-x-0 bottom-0 z-20 translate-y-full p-2 transition-transform duration-300 group-hover:translate-y-0">
-            <button onClick={quickAdd} disabled={soldOut} className="btn-primary w-full py-2.5 text-[10px]">{soldOut ? "SOLD OUT" : product.sizeMode === "NONE" ? "QUICK ADD" : "SELECT SIZE"}{!soldOut && <Plus size={14} />}</button>
+          <div className="absolute inset-x-0 bottom-0 z-20 p-2 transition-transform duration-300 lg:translate-y-full lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0">
+            <button onClick={quickAdd} disabled={soldOut} className="btn-primary w-full py-2.5 text-[10px] shadow-lg">{soldOut ? "SOLD OUT" : product.sizeMode === "NONE" ? "QUICK ADD" : "SELECT SIZE"}{!soldOut && <Plus size={14} />}</button>
           </div>
         </div>
         <div className="pt-3">
           <p className="text-[10px] uppercase tracking-[0.14em] text-muted">{product.category?.name ?? "Vintage"}</p>
-          <h3 className="mt-1 line-clamp-2 font-display text-base leading-tight tracking-wide text-chalk">{product.name}</h3>
+          <h3 className="mt-1 line-clamp-2 font-display text-base leading-tight tracking-wide text-chalk transition-colors group-hover:text-mustard">{product.name}</h3>
           <div className="mt-2 flex items-center gap-2">
             <span className={cn("text-sm font-bold", product.compareAtPrice && product.compareAtPrice > product.price ? "text-danger" : "text-chalk")}>{formatMoney(product.price, "DZD")}</span>
             {product.compareAtPrice && product.compareAtPrice > product.price && <span className="text-xs text-muted line-through">{formatMoney(product.compareAtPrice, "DZD")}</span>}
           </div>
+          <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-mustard">Pre-worn &amp; washed · like new</p>
         </div>
       </Link>
     </motion.article>

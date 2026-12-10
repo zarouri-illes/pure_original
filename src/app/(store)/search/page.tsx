@@ -36,7 +36,7 @@ export default async function SearchPage({
       </div>
 
       {!query ? (
-        <EmptyState title="LOOKING FOR SOMETHING?" text="Type a word above — a colour, a brand, a vibe. We search names, descriptions and tags." actionHref="/shop" actionLabel="BROWSE ALL" />
+        <EmptyState title="LOOKING FOR SOMETHING?" text="Type a word above — a colour, a brand, a vibe. We search names, descriptions and tags. Everything is pre-worn & washed, so it feels brand new." actionHref="/shop" actionLabel="BROWSE ALL" />
       ) : products.length === 0 ? (
         <div className="text-center">
           <EmptyState title="NO MATCHES" text={`We couldn't find anything for “${query}”. Try a broader word or browse the full rack.`} actionHref="/shop" actionLabel="SHOP ALL" />

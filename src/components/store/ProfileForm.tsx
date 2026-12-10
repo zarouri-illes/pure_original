@@ -7,7 +7,7 @@ export function ProfileForm({ initialName, initialEmail }: { initialName: string
   const { toast } = useToast();
   const [name, setName] = useState(initialName);
   return (
-    <form className="surface-card space-y-4 p-6" onSubmit={(e) => { e.preventDefault(); toast("Demo frontend only — ma yet7afech.", "error"); }}>
+    <form className="surface-card space-y-4 p-6" onSubmit={(e) => { e.preventDefault(); toast("Demo frontend only — profile isn't saved yet.", "error"); }}>
       <div>
         <label className="field-label">Name</label>
         <input className="field-input" value={name} onChange={(e) => setName(e.target.value)} />

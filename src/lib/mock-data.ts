@@ -29,8 +29,10 @@ export const mockCollections: Collection[] = [
 function p(o: Omit<Product, "images"|"variants"|"category"|"categoryId"> & {images:string[]; variants?: Omit<Variant,"productId">[]; categorySlug?: string|null}): Product {
   const {images, variants=[], categorySlug, ...rest} = o;
   const category = cats.find(c=>c.slug===categorySlug) ?? null;
+  const wornInNote = " Pre-worn, already broken in, and professionally washed — arrives feeling brand new, ready to wear.";
   return {
     ...rest,
+    description: rest.description.endsWith("brand new, ready to wear.") ? rest.description : `${rest.description}${wornInNote}`,
     categoryId: category?.id ?? null,
     category,
     images: images.map((url,i)=>({id:`${rest.id}-img-${i}`, imageUrl:url, altText:rest.name, sortOrder:i, isPrimary:i===0})),
@@ -96,5 +98,5 @@ export const mockOrders = [
 ];
 
 export const mockMessages = [
-  { id:"m1", name:"Yacine", email:"yacine@example.com", phone:"+213555000", message:"Salam, wash kayen livraison l Oran?", status:"NEW", createdAt:"2026-12-05T10:00:00Z" },
+  { id:"m1", name:"Yacine", email:"yacine@example.com", phone:"+213555000", message:"Hi, do you deliver to Oran? Are the items washed before shipping?", status:"NEW", createdAt:"2026-12-05T10:00:00Z" },
 ];

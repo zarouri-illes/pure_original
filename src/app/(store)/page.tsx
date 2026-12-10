@@ -93,7 +93,7 @@ export default async function HomePage() {
 
             <MotionFade delay={0.5}>
               <div className="relative mt-5 max-w-xl">
-                <p className="hand absolute -top-8 left-6 text-3xl -rotate-3 text-mustard">one of one, always.</p>
+                <p className="hand absolute -top-8 left-6 text-3xl -rotate-3 text-mustard">pre-worn &amp; washed — like new.</p>
                 <SwooshMark className="absolute -bottom-2 left-0 h-4 w-44 opacity-80" />
                 <p className="text-base leading-relaxed text-muted sm:text-lg">{home.hero.subtitle}</p>
               </div>
@@ -102,11 +102,11 @@ export default async function HomePage() {
             <MotionFade delay={0.62}>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={(home.hero.primaryCta?.href || '/shop')} className="btn-primary group text-sm">
-                  {(home.hero.primaryCta?.label || 'CHRI')}
+                  {(home.hero.primaryCta?.label || 'SHOP NOW')}
                   <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link href={(home.hero.secondaryCta?.href || '/collection/new-arrivals')} className="btn-outline text-sm">
-                  {(home.hero.secondaryCta?.label || 'JDED')}
+                  {(home.hero.secondaryCta?.label || 'SHOP NEW')}
                 </Link>
               </div>
             </MotionFade>
@@ -117,7 +117,7 @@ export default async function HomePage() {
                 <span className="h-1 w-1 rotate-45 bg-mustard" />
                 <span>No mass production</span>
                 <span className="h-1 w-1 rotate-45 bg-mustard" />
-                <span>Worn in, not worn out</span>
+                <span>Pre-worn &amp; washed — like new</span>
               </div>
             </MotionFade>
           </div>
@@ -161,10 +161,10 @@ export default async function HomePage() {
             <div className="flex shrink-0 animate-[marquee_28s_linear_infinite] gap-8">
               {Array.from({ length: 4 }).map((_, index) => (
                 <span key={index} className="flex gap-8">
-                  <span>THRIFT & VINTAGE</span><span className="text-mustard">✱</span>
+                  <span>THRIFT &amp; VINTAGE</span><span className="text-mustard">✱</span>
                   <span>ONE-OF-ONE PIECES</span><span className="text-mustard">✱</span>
-                  <span>HAND-PICKED</span><span className="text-mustard">✱</span>
-                  <span>FIND YOUR NEXT ORIGINAL</span><span className="text-mustard">✱</span>
+                  <span>PRE-WORN &amp; WASHED</span><span className="text-mustard">✱</span>
+                  <span>FEELS LIKE NEW</span><span className="text-mustard">✱</span>
                 </span>
               ))}
             </div>
@@ -177,8 +177,8 @@ export default async function HomePage() {
         <SprayDots className="absolute -left-6 bottom-10 h-24 w-24 opacity-60" count={6} />
         <SectionHeading
           eyebrow="just landed"
-          title={"JDED F EL RACK"}
-          text={"Fresh pieces, hand-picked. Once they're gone, they're gone."}
+          title={"JUST LANDED"}
+          text={"Fresh pieces, hand-picked, pre-worn and washed — so they feel brand new. Once they're gone, they're gone."}
           href="/shop?sort=newest"
           linkLabel="SHOP ALL"
         />
@@ -192,7 +192,7 @@ export default async function HomePage() {
       <section className="relative border-y border-line bg-charcoal py-16 sm:py-20">
         <ScratchMark className="pointer-events-none absolute right-0 top-4 h-16 w-64 rotate-12 opacity-10" />
         <div className="site-container relative">
-          <SectionHeading eyebrow="pick your lane" title={home.categoriesTitle} text={"Pick a lane. Every piece is one of one."} href="/shop" linkLabel="ALL PIECES" />
+          <SectionHeading eyebrow="pick your lane" title={home.categoriesTitle} text={"Pick a lane. Every piece is one of one — pre-worn, washed, and feeling brand new."} href="/shop" linkLabel="ALL PIECES" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4">
             {categories.map((category, index) => (
               <Link
@@ -246,7 +246,7 @@ export default async function HomePage() {
               <div className="relative shrink-0">
                 <SprayCanMark className="pointer-events-none absolute -left-16 -top-10 hidden h-24 w-20 -rotate-12 text-ink/25 md:block" />
                 <Link href={(home.promo.ctaHref || '/shop')} className="btn-dark relative text-sm">
-                  {(home.promo.ctaLabel || 'CHOUF')} <ArrowRight size={16} />
+                  {(home.promo.ctaLabel || 'SHOP NOW')} <ArrowRight size={16} />
                 </Link>
               </div>
             </div>
@@ -257,7 +257,7 @@ export default async function HomePage() {
       <section className="site-container relative py-6 sm:py-10">
         <GraffitiCluster variant="spray" className="-left-8 top-0 h-36 w-36 opacity-60" />
         <StampMark label="HAND PICKED" className="absolute right-4 top-8 hidden rotate-6 md:block" />
-        <SectionHeading eyebrow="the good stuff" title={home.featuredTitle} text={home.featuredText} href="/collection/curated-drops" linkLabel="CHOUF L'COLLECTION" />
+        <SectionHeading eyebrow="the good stuff" title={home.featuredTitle} text={home.featuredText} href="/collection/curated-drops" linkLabel="SHOP THE COLLECTION" />
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4">
           {featured.products.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
@@ -284,7 +284,7 @@ export default async function HomePage() {
             <div className="tape absolute -bottom-4 right-6 h-10 w-28 rotate-6" />
             <RevealTag className="absolute -bottom-8 left-4 sm:left-10" rotate={-4}>
               <div className="paper-panel px-5 py-3 shadow-xl">
-                <p className="hand text-2xl text-ink">makach kifha.</p>
+                <p className="hand text-2xl text-ink">nothing like it.</p>
               </div>
             </RevealTag>
             <StarBurstMark className="pointer-events-none absolute -left-4 bottom-16 h-14 w-14 rotate-12 text-mustard opacity-80" />
@@ -294,7 +294,7 @@ export default async function HomePage() {
             <h2 className="display mt-3 text-4xl underline-mark inline-block sm:text-6xl">{home.storyTitle}</h2>
             <p className="mt-6 max-w-xl leading-relaxed text-muted">{home.storyText}</p>
             <div className="mt-8 grid max-w-xl grid-cols-2 gap-4">
-              {["Curated by hand", "Mostly one-of-one", "Honest condition notes", "Better for the planet"].map((item) => (
+              {["Curated by hand", "Pre-worn & washed — like new", "Honest condition notes", "Better for the planet"].map((item) => (
                 <div key={item} className="flex items-start gap-2 border-t border-line pt-3 text-sm text-chalk">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-mustard" />
                   {item}
@@ -315,7 +315,7 @@ export default async function HomePage() {
           <ScribbleMark className="absolute bottom-3 left-1/3 h-8 w-36 opacity-25" />
           <div>
             <p className="eyebrow">{home.socialTitle}</p>
-            <h2 className="display mt-2 text-3xl sm:text-4xl">TABE3 L&apos;RACK</h2>
+            <h2 className="display mt-2 text-3xl sm:text-4xl">FOLLOW THE RACK</h2>
             <p className="mt-3 max-w-lg text-sm text-muted">{home.socialText}</p>
           </div>
           <a href={store.social.instagram} target="_blank" rel="noopener noreferrer" className="btn-primary relative">

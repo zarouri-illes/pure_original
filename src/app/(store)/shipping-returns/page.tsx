@@ -4,7 +4,7 @@ export const metadata = { title: "Shipping & Returns" };
 export default async function ShippingReturnsPage() {
   const { shipping } = await getPageSettings();
   return (
-    <ContentLayout label="M3AWNA" title={shipping.title} intro={shipping.intro}>
+    <ContentLayout label="HELP" title={shipping.title} intro={shipping.intro}>
       <div className="space-y-8">
         {shipping.sections.map((s) => (
           <section key={s.heading} className="border-b border-line pb-6 last:border-0">

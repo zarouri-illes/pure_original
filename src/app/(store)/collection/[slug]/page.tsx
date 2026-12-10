@@ -28,10 +28,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           <p className="eyebrow">drop</p>
           <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">{collection.name}</h1>
           {collection.description && <p className="mt-4 max-w-lg text-sm text-muted">{collection.description}</p>}
-          <p className="mt-3 text-xs uppercase tracking-wider text-mustard">{products.length} pieces</p>
+          <p className="mt-3 text-xs uppercase tracking-wider text-mustard">{products.length} pieces · pre-worn &amp; washed</p>
         </div>
       </div>
-      {products.length === 0 ? <EmptyState title="MAZAL" text="This collection is empty right now." actionHref="/shop" actionLabel="CHRI KOULCH" /> : (
+      {products.length === 0 ? <EmptyState title="NOTHING YET" text="This collection is empty right now. Everything arrives pre-worn, washed, and like new." actionHref="/shop" actionLabel="SHOP EVERYTHING" /> : (
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
           {products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
         </div>

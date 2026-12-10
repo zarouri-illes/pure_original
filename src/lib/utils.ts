@@ -16,17 +16,17 @@ export function slugify(value: string) {
 }
 
 export function formatMoney(cents: number, currency = "DZD") {
-  const value = (cents / 100).toLocaleString("fr-DZ", {
+  const value = (cents / 100).toLocaleString("en-US", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   });
   const symbols: Record<string, string> = {
-    DZD: "DA",
-    TND: "DT",
+    DZD: "DZD",
+    TND: "TND",
     USD: "$",
     EUR: "€",
     GBP: "£",
-    MAD: "DH",
+    MAD: "MAD",
   };
   return `${value} ${symbols[currency] ?? currency}`;
 }

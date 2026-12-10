@@ -48,7 +48,7 @@ export async function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {settings.name}. Thrift & vintage. Koul l7ou9ou9 ma7fouda.</p>
+          <p>© {new Date().getFullYear()} {settings.name}. Thrift &amp; vintage — pre-worn, washed, like new. All rights reserved.</p>
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy" className="hover:text-mustard">Privacy policy</Link>
             <Link href="/terms" className="hover:text-mustard">Terms & conditions</Link>

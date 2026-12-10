@@ -15,9 +15,9 @@ type Product = {
 };
 
 const conditionLabels: Record<string, string> = {
-  LIKE_NEW: "Comme neuf",
-  GOOD: "Bon état",
-  VINTAGE: "Vintage",
+  LIKE_NEW: "Like new — pre-worn & washed",
+  GOOD: "Good — pre-worn & washed",
+  VINTAGE: "Vintage — pre-worn & washed",
 };
 
 export function ProductPurchase({ product, saved }: { product: Product; saved: boolean }) {
@@ -35,19 +35,19 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
   const discount = product.compareAtPrice && product.compareAtPrice > product.price ? Math.round((1 - product.price / product.compareAtPrice) * 100) : null;
 
   function add() {
-    if (selectedSize) { toast("Khtar taille lwel.", "error"); return; }
+    if (selectedSize) { toast("Please select a size first.", "error"); return; }
     toast("Added to bag (demo).", "success");
   }
   function toggleFavorite() { setIsSaved((v) => !v); toast(isSaved ? "Removed from saved." : "Saved.", "success"); }
 
   const details: { label: string; value: string | null | undefined }[] = [
     { label: "Condition", value: conditionLabels[product.condition] ?? product.condition },
-    { label: "Marque", value: product.brand },
-    { label: "Couleur", value: product.color },
-    { label: "Matière", value: product.material },
-    { label: "Époque", value: product.era },
-    { label: "Mesures", value: product.measurements },
-    { label: "Référence", value: product.sku },
+    { label: "Brand", value: product.brand },
+    { label: "Colour", value: product.color },
+    { label: "Material", value: product.material },
+    { label: "Era", value: product.era },
+    { label: "Measurements", value: product.measurements },
+    { label: "Reference", value: product.sku },
   ];
 
   return (
@@ -79,11 +79,14 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
         )}
         {discount && <span className="mb-1 bg-danger px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-chalk">-{discount}%</span>}
       </div>
-      <p className="mt-1 text-[11px] uppercase tracking-wider text-muted">Prix en DZD · pièce unique</p>
+      <p className="mt-1 text-[11px] uppercase tracking-wider text-muted">Prices in DZD · one-of-one piece · pre-worn &amp; washed</p>
 
       <p className={cn("mt-4 flex items-center gap-2 text-sm font-semibold", soldOut ? "text-danger" : stock <= product.lowStockThreshold ? "text-mustard" : "text-success")}>
         <span className={cn("h-2 w-2 rotate-45", soldOut ? "bg-danger" : stock <= product.lowStockThreshold ? "bg-mustard" : "bg-success")} />
-        {soldOut ? "Mchat — sold out" : stock <= product.lowStockThreshold ? `B9a ghir ${stock}` : "Kayna — disponible"}
+        {soldOut ? "Sold out" : stock <= product.lowStockThreshold ? `Only ${stock} left` : "In stock — ready to wear"}
+      </p>
+      <p className="mt-2 inline-flex items-center gap-2 border border-mustard/40 bg-mustard/10 px-3 py-1.5 text-xs font-semibold text-mustard">
+        Already worn in &amp; professionally washed — feels brand new.
       </p>
 
       <p className="mt-6 border-t border-line pt-6 text-sm leading-relaxed text-muted">{product.description}</p>
@@ -91,8 +94,8 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
       {product.sizeMode !== "NONE" && (
         <div className="mt-7">
           <div className="mb-3 flex items-center justify-between">
-            <p className="field-label mb-0">Taille</p>
-            <span className="text-xs text-muted">{activeVariant?.name ?? (product.singleSize || "Khtar taille")}</span>
+            <p className="field-label mb-0">Size</p>
+            <span className="text-xs text-muted">{activeVariant?.name ?? (product.singleSize || "Select a size")}</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {product.variants.map((variant) => {
@@ -126,20 +129,20 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
           <span className="min-w-10 text-center text-sm font-bold">{quantity}</span>
           <button aria-label="Increase quantity" className="px-3 py-3 text-chalk hover:text-mustard disabled:opacity-40" disabled={soldOut || quantity >= Math.max(1, stock)} onClick={() => setQuantity((q) => Math.min(stock || 1, q + 1))}><Plus size={16} /></button>
         </div>
-        <button onClick={add} disabled={!canAdd} className="btn-primary min-w-0 flex-1 py-3.5">{soldOut ? "SOLD OUT" : "ZID L SAC"}</button>
+        <button onClick={add} disabled={!canAdd} className="btn-primary min-w-0 flex-1 py-3.5">{soldOut ? "SOLD OUT" : "ADD TO BAG"}</button>
         <button onClick={toggleFavorite} aria-label="Save" className={cn("flex w-[54px] shrink-0 items-center justify-center border transition-colors", isSaved ? "border-mustard text-mustard" : "border-line text-muted hover:border-mustard hover:text-mustard")}>
           <Heart size={20} className={cn(isSaved && "fill-current")} />
         </button>
       </div>
 
       <div className="mt-8 grid gap-3 border-y border-line py-5 text-sm text-muted sm:grid-cols-3">
-        <div className="flex items-center gap-2"><Truck size={16} className="text-mustard" /> Livraison l&apos;Algérie</div>
-        <div className="flex items-center gap-2"><RotateCcw size={16} className="text-mustard" /> 7 jours retour</div>
-        <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-mustard" /> Khlas 3la la livraison</div>
+        <div className="flex items-center gap-2"><Truck size={16} className="text-mustard" /> Delivery across Algeria</div>
+        <div className="flex items-center gap-2"><RotateCcw size={16} className="text-mustard" /> 7-day returns</div>
+        <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-mustard" /> Pay on delivery</div>
       </div>
 
       <div className="mt-6 divide-y divide-line border border-line">
-        <Accordion title="Détails de la pièce" defaultOpen>
+        <Accordion title="Piece details" defaultOpen>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
             {details.filter((d) => d.value).map((d) => (
               <div key={d.label}>
@@ -150,13 +153,13 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
           </dl>
         </Accordion>
         {product.careNotes && (
-          <Accordion title="Entretien">
-            <p className="text-sm leading-relaxed text-muted">{product.careNotes}</p>
+          <Accordion title="Care">
+            <p className="text-sm leading-relaxed text-muted">{product.careNotes} This piece has already been worn in and washed before dispatch, so it arrives clean and feeling brand new.</p>
           </Accordion>
         )}
-        <Accordion title="Livraison & retours">
+        <Accordion title="Shipping & returns">
           <p className="text-sm leading-relaxed text-muted">
-            Préparation sous 1 à 3 jours ouvrables. Paiement à la livraison disponible. Retour accepté sous 7 jours si la pièce ne correspond pas à la description.
+            Prepared within 1–3 business days. Every piece is washed and checked before dispatch, so it arrives clean and feeling brand new. Cash on delivery available. Returns accepted within 7 days if the piece doesn&apos;t match its description.
           </p>
         </Accordion>
       </div>

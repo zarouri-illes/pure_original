@@ -31,11 +31,11 @@ export const SIZE_MODES = ["NONE", "SINGLE", "MULTIPLE"] as const;
 export const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "ONE SIZE"] as const;
 
 export const CONDITIONS = [
-  "New with tags",
-  "Excellent",
-  "Very good",
-  "Good",
-  "Fair / worn",
+  "Like new (pre-worn & washed)",
+  "Excellent (pre-worn & washed)",
+  "Very good (pre-worn & washed)",
+  "Good (pre-worn & washed)",
+  "Fair / worn-in",
 ] as const;
 
 export const STATUS_LABELS: Record<string, string> = {

@@ -105,7 +105,7 @@ export function IntroOverlay() {
             transition={{ delay: 1.1 }}
             className="hand mt-3 text-2xl text-mustard"
           >
-            thrift & vintage, unfiltered.
+            pre-worn &amp; washed — like new.
           </motion.p>
 
           <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.2, duration: 0.5 }} className="mt-3 w-48 origin-center">

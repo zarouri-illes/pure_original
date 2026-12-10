@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <div className="site-container pb-16">
       <Breadcrumbs
         items={[
-          { label: "CHRI", href: "/shop" },
+          { label: "Shop", href: "/shop" },
           ...(product.category ? [{ label: product.category.name, href: `/category/${product.category.slug}` }] : []),
           { label: product.name },
         ]}
@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {related.length > 0 && (
         <section className="mt-20 sm:mt-24">
-          <SectionHeading eyebrow="kamel el look" title="T9DER T3EJBEK" href="/shop" linkLabel="CHRI KOULCH" />
+          <SectionHeading eyebrow="complete the look" title="YOU MIGHT LIKE" href="/shop" linkLabel="SHOP EVERYTHING" />
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4">
             {related.map((p, index) => <ProductCard key={p.id} product={p} index={index} />)}
           </div>
