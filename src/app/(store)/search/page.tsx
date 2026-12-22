@@ -28,7 +28,7 @@ export default async function SearchPage({
         <form action="/search" method="get" className="mt-6 flex max-w-2xl gap-2">
           <div className="relative flex-1">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-            <input name="q" defaultValue={query} placeholder="Rechercher produits, marques, styles…" className="field pl-11" autoFocus />
+            <input name="q" defaultValue={query} placeholder="Rechercher une marque, une veste, une doudoune…" className="field pl-11" autoFocus />
           </div>
           <button className="btn-primary">RECHERCHER</button>
         </form>
@@ -36,7 +36,7 @@ export default async function SearchPage({
       </div>
 
       {!query ? (
-        <EmptyState title="TU CHERCHES QUELQUE CHOSE ?" text="Tape un mot ci-dessus — une couleur, une marque, une envie. Nous cherchons dans les noms, les descriptions et les tags." actionHref="/catalogue" actionLabel="VOIR LE CATALOGUE" />
+        <EmptyState title="TU CHERCHES QUELQUE CHOSE ?" text="Tape un mot ci-dessus — une marque, une couleur, une veste. Nous cherchons dans les noms, les descriptions et les tags." actionHref="/catalogue" actionLabel="VOIR LE CATALOGUE" />
       ) : products.length === 0 ? (
         <div className="text-center">
           <EmptyState title="AUCUN RÉSULTAT" text={`Nous n'avons rien trouvé pour « ${query} ». Essaie un mot plus large ou parcours le catalogue complet.`} actionHref="/catalogue" actionLabel="VOIR LE CATALOGUE" />

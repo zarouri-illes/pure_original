@@ -4,24 +4,21 @@ import { useState } from "react";
 import Link from "next/link";
 import { Minus, Plus, Heart, Truck, RotateCcw, ShieldCheck, ChevronDown } from "lucide-react";
 import { cn, formatMoney } from "@/lib/utils";
+import { CONDITION_LABELS } from "@/lib/constants";
 import { useToast } from "@/components/providers/ToastProvider";
+import { useCart } from "@/components/providers/CartProvider";
 import { StarBurstMark, SwooshMark } from "@/components/brand/Marks";
 
 type Variant = { id: string; name: string; priceOverride: number | null; stockQuantity: number };
 type Product = {
   id: string; name: string; slug: string; description: string; price: number; compareAtPrice: number | null; sku: string | null; stockQuantity: number; lowStockThreshold: number;
   sizeMode: "NONE" | "SINGLE" | "MULTIPLE"; singleSize: string | null; condition: string; brand: string | null; color: string | null; material: string | null; measurements: string | null; era: string | null; careNotes: string | null;
-  category: { name: string; slug: string } | null; variants: Variant[]; featured: boolean;
-};
-
-const conditionLabels: Record<string, string> = {
-  LIKE_NEW: "Comme neuf",
-  GOOD: "Bon état",
-  VINTAGE: "Vintage",
+  category: { name: string; slug: string } | null; variants: Variant[]; featured: boolean; images: { imageUrl: string }[];
 };
 
 export function ProductPurchase({ product, saved }: { product: Product; saved: boolean }) {
   const { toast } = useToast();
+  const { addItem } = useCart();
   const [variantId, setVariantId] = useState<string | null>(product.sizeMode === "MULTIPLE" ? product.variants.find((v) => v.stockQuantity > 0)?.id ?? null : null);
   const [quantity, setQuantity] = useState(1);
   const [isSaved, setIsSaved] = useState(saved);
@@ -36,12 +33,24 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
 
   function add() {
     if (selectedSize) { toast("Choisis d'abord une taille.", "error"); return; }
-    toast("Ajouté au panier (démo).", "success");
+    if (!canAdd) return;
+    addItem({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.images[0]?.imageUrl ?? "/images/products/rack-neutral.jpg",
+      variantId: activeVariant?.id ?? null,
+      variantName: activeVariant?.name ?? (product.sizeMode === "SINGLE" ? product.singleSize : null),
+      unitPrice,
+      quantity,
+      maxStock: stock,
+    });
+    toast(`${product.name}${activeVariant ? ` (${activeVariant.name})` : ""} ajouté au panier.`, "success");
   }
   function toggleFavorite() { setIsSaved((v) => !v); toast(isSaved ? "Retiré des favoris." : "Ajouté aux favoris.", "success"); }
 
   const details: { label: string; value: string | null | undefined }[] = [
-    { label: "État", value: conditionLabels[product.condition] ?? product.condition },
+    { label: "État", value: CONDITION_LABELS[product.condition] ?? product.condition },
     { label: "Marque", value: product.brand },
     { label: "Couleur", value: product.color },
     { label: "Matière", value: product.material },
@@ -64,7 +73,7 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
         </div>
         <span className="relative shrink-0">
           <span className="yellow-strip inline-block px-3 py-1 text-[9px] font-black uppercase tracking-wider text-ink">
-            {conditionLabels[product.condition] ?? product.condition}
+            {CONDITION_LABELS[product.condition] ?? product.condition}
           </span>
           {product.featured && <StarBurstMark className="absolute -right-4 -top-4 h-7 w-7 rotate-12" />}
         </span>

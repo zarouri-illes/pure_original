@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const category = (await getCategories(false)).find((c) => c.slug === slug);
-  return { title: category?.name ?? "Catégorie", description: category?.description ?? "Parcourez les vêtements vintage pure_original par catégorie." };
+  return { title: category?.name ?? "Catégorie", description: category?.description ?? "Parcourez les vestes et doudounes d'hiver pure_original par catégorie." };
 }
 
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | undefined>>; }) {

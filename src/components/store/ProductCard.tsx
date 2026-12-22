@@ -5,16 +5,20 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Heart, Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useToast } from "@/components/providers/ToastProvider";
+import { useCart } from "@/components/providers/CartProvider";
 import { cn, formatMoney, parseTags } from "@/lib/utils";
 import { SplatterMark, StarBurstMark } from "@/components/brand/Marks";
 
-type Product = { id:string; name:string; slug:string; price:number; compareAtPrice:number|null; condition:string; featured:boolean; tags:string; sizeMode:"NONE"|"SINGLE"|"MULTIPLE"; stockQuantity:number; variants:{stockQuantity:number}[]; images:{imageUrl:string; altText?:string|null}[]; category:{name:string}|null };
+type Product = { id:string; name:string; slug:string; price:number; compareAtPrice:number|null; condition:string; featured:boolean; tags:string; sizeMode:"NONE"|"SINGLE"|"MULTIPLE"; stockQuantity:number; singleSize:string|null; variants:{stockQuantity:number}[]; images:{imageUrl:string; altText?:string|null}[]; category:{name:string}|null };
 
 function stockOf(p: Product) { return p.sizeMode === "MULTIPLE" ? p.variants.reduce((s,v)=>s+v.stockQuantity,0) : p.stockQuantity; }
 
 export function ProductCard({ product, index = 0, saved = false }: { product: Product; index?: number; saved?: boolean; }) {
   const { toast } = useToast();
+  const { addItem } = useCart();
+  const router = useRouter();
   const [isSaved, setIsSaved] = useState(saved);
   const image = product.images[0]?.imageUrl ?? "/images/products/tees-folded.jpg";
   const hover = product.images[1]?.imageUrl ?? image;
@@ -29,7 +33,22 @@ export function ProductCard({ product, index = 0, saved = false }: { product: Pr
     e.preventDefault();
     e.stopPropagation();
     if (soldOut) return;
-    toast("Démo statique — le panier n'a pas encore de backend.", "error");
+    if (product.sizeMode === "MULTIPLE") {
+      router.push(`/product/${product.slug}`);
+      return;
+    }
+    addItem({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image,
+      variantId: null,
+      variantName: product.sizeMode === "SINGLE" ? product.singleSize : null,
+      unitPrice: product.price,
+      quantity: 1,
+      maxStock: stock,
+    });
+    toast(`${product.name} ajouté au panier.`, "success");
   }
   function toggleFavorite(e: React.MouseEvent) {
     e.preventDefault();
@@ -60,7 +79,7 @@ export function ProductCard({ product, index = 0, saved = false }: { product: Pr
           </div>
         </div>
         <div className="pt-3">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-muted">{product.category?.name ?? "Vintage"}</p>
+          <p className="text-[10px] uppercase tracking-[0.14em] text-muted">{product.category?.name ?? "Hiver"}</p>
           <h3 className="mt-1 line-clamp-2 font-display text-base leading-tight tracking-wide text-chalk">{product.name}</h3>
           <div className="mt-2 flex items-center gap-2">
             <span className={cn("text-sm font-bold", product.compareAtPrice && product.compareAtPrice > product.price ? "text-danger" : "text-chalk")}>{formatMoney(product.price, "DZD")}</span>

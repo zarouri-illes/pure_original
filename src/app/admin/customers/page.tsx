@@ -1,10 +1,13 @@
-import { mockOrders, mockMessages } from "@/lib/mock-data";
+import { getAdminMessages, getAdminOrders } from "@/lib/admin-data";
 import { formatDate } from "@/lib/utils";
 
-export default function AdminCustomersPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminCustomersPage() {
+  const [orders, messages] = await Promise.all([getAdminOrders(), getAdminMessages()]);
   const customers = Array.from(
     new Map(
-      mockOrders.map((order) => [
+      orders.map((order) => [
         order.email,
         { name: order.customerName, email: order.email, phone: order.phone, wilaya: order.wilaya },
       ]),
@@ -41,11 +44,11 @@ export default function AdminCustomersPage() {
         </table>
       </div>
 
-      <div className="surface-card p-6">
+      <div id="messages" className="surface-card p-6">
         <h2 className="display text-lg text-chalk">Messages</h2>
         <p className="mt-1 text-xs uppercase tracking-wider text-muted">Messages du formulaire de contact</p>
         <div className="mt-4 space-y-4">
-          {mockMessages.map((message) => (
+          {messages.map((message) => (
             <div key={message.id} className="border-b border-line pb-4 last:border-0 last:pb-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm font-bold text-chalk">{message.name}</p>
@@ -58,9 +61,6 @@ export default function AdminCustomersPage() {
         </div>
       </div>
 
-      <p className="text-xs uppercase tracking-wider text-muted">
-Démo frontend uniquement — aucun backend connecté pour l&apos;instant.
-      </p>
     </div>
   );
 }

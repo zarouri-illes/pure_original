@@ -3,13 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Save, MoreHorizontal } from "lucide-react";
 import { cn, slugify } from "@/lib/utils";
-import { SIZES } from "@/lib/constants";
+import { SIZES, BRANDS, CATEGORIES, CONDITION_LABELS } from "@/lib/constants";
+import { updateProduct } from "@/actions/products";
+import { UploadImageButton } from "@/components/admin/UploadImageButton";
 import type { Product } from "@/lib/mock-data";
 
-const categories = ["t-shirts", "jeans", "jackets", "hoodies", "shirts", "accessories"];
-const conditions = ["LIKE_NEW", "GOOD", "VINTAGE"];
 const statuses = ["PUBLISHED", "DRAFT", "HIDDEN"];
 
 function initialForm(product: Product) {
@@ -30,8 +31,11 @@ function initialForm(product: Product) {
 type ProductEditFormProps = { product: Product };
 
 export function ProductEditForm({ product }: ProductEditFormProps) {
+  const router = useRouter();
   const [form, setForm] = useState(initialForm(product));
   const [images, setImages] = useState(product.images.map((i) => i.imageUrl));
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleChange = (key: string, value: string) => setForm((p) => ({ ...p, [key]: value }));
   const handleImageChange = (index: string, value: string) => {
@@ -40,11 +44,22 @@ export function ProductEditForm({ product }: ProductEditFormProps) {
     setImages(next);
   };
   const addImage = () => setImages((prev) => [...prev, ""]);
+  const addUploadedImage = (url: string) =>
+    setImages((prev) => (prev.length === 1 && prev[0] === "" ? [url] : [...prev, url]));
   const removeImage = (index: number) => setImages((prev) => prev.filter((_, i) => i !== index));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Produit mis à jour (démo uniquement — aucun backend connecté pour l'instant).");
+    setError(null);
+    setSaving(true);
+    const result = await updateProduct(product.id, { ...form, images });
+    setSaving(false);
+    if (result.ok) {
+      router.push("/admin/products");
+      router.refresh();
+    } else {
+      setError(result.message ?? "Impossible de mettre à jour le produit.");
+    }
   };
 
   return (
@@ -76,10 +91,8 @@ export function ProductEditForm({ product }: ProductEditFormProps) {
             onChange={(e) => handleChange("category", e.target.value)}
           >
             <option value="">Choisir une catégorie</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {({ "t-shirts": "T-shirts", jeans: "Jeans", jackets: "Vestes", hoodies: "Sweats à capuche", shirts: "Chemises", accessories: "Accessoires" } as Record<string, string>)[c] ?? c}
-              </option>
+            {CATEGORIES.map((c) => (
+              <option key={c.slug} value={c.slug}>{c.label}</option>
             ))}
           </select>
         </div>
@@ -91,8 +104,8 @@ export function ProductEditForm({ product }: ProductEditFormProps) {
             value={form.condition}
             onChange={(e) => handleChange("condition", e.target.value)}
           >
-            {conditions.map((c) => (
-              <option key={c} value={c}>{({ LIKE_NEW: "Comme neuf", GOOD: "Bon état", VINTAGE: "Vintage" } as Record<string, string>)[c] ?? c}</option>
+            {Object.entries(CONDITION_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
             ))}
           </select>
         </div>
@@ -211,7 +224,10 @@ export function ProductEditForm({ product }: ProductEditFormProps) {
       <div className="border border-line rounded p-4">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Images du produit</h3>
-          <button type="button" onClick={addImage} className="text-xs font-bold text-mustard hover:underline">+ Ajouter une image</button>
+          <div className="flex items-center gap-4">
+            <UploadImageButton onUploaded={addUploadedImage} />
+            <button type="button" onClick={addImage} className="text-xs font-bold text-mustard hover:underline">+ Ajouter une URL</button>
+          </div>
         </div>
         <div className="space-y-3">
           {images.map((url, index) => (
@@ -239,12 +255,15 @@ export function ProductEditForm({ product }: ProductEditFormProps) {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Marque</label>
-          <input
+          <select
             name="brand"
             className="w-full px-3 py-2.5 bg-charcoal border border-line rounded text-sm text-chalk focus:outline-none focus:border-mustard"
             value={form.brand}
             onChange={(e) => handleChange("brand", e.target.value)}
-          />
+          >
+            <option value="">Choisir une marque</option>
+            {BRANDS.map((brand) => <option key={brand} value={brand}>{brand}</option>)}
+          </select>
         </div>
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Couleur</label>
@@ -275,15 +294,12 @@ export function ProductEditForm({ product }: ProductEditFormProps) {
         </div>
       </div>
 
+      {error && <p className="text-sm text-danger">{error}</p>}
       <div className="flex items-center gap-4 pt-6 border-t border-line">
         <Link href={`/admin/products/${form.id}`} className="btn-outline px-5 py-2.5">Annuler</Link>
-        <button type="submit" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5">
-          <Save size={18} /> Enregistrer les modifications
+        <button type="submit" disabled={saving} className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 disabled:opacity-50">
+          <Save size={18} /> {saving ? "Enregistrement…" : "Enregistrer les modifications"}
         </button>
-      </div>
-
-      <div className="text-xs text-muted uppercase tracking-wider">
-        Démo frontend uniquement — aucun backend connecté pour l&apos;instant.
       </div>
     </form>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getStoreSettings } from "@/lib/settings";
+import { getPageSettings, getStoreSettings } from "@/lib/settings";
 import { ContentLayout } from "@/components/store/ContentLayout";
 import { ContactForm } from "@/components/store/ContactForm";
 import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
@@ -7,7 +7,7 @@ import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
 export const metadata = { title: "Contact" };
 
 export default async function ContactPage() {
-  const settings = await getStoreSettings();
+  const [settings, pages] = await Promise.all([getStoreSettings(), getPageSettings()]);
   const details = [
     { icon: Mail, label: "E-mail", value: settings.email, href: `mailto:${settings.email}` },
     { icon: Phone, label: "Téléphone", value: settings.phone, href: `tel:${settings.phone.replace(/\s/g, "")}` },
@@ -15,7 +15,7 @@ export default async function ContactPage() {
     { icon: Clock, label: "Horaires", value: settings.businessHours },
   ];
   return (
-    <ContentLayout label="Contact" title="DISCUTONS" intro="Une question sur une taille, une pièce ou une commande ? Nous sommes toujours ravis de t'aider.">
+    <ContentLayout label="Contact" title={pages.contact.title} intro={pages.contact.intro}>
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
         <ContactForm />
         <aside className="space-y-4">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
@@ -9,7 +10,7 @@ import {
   ShoppingCart,
   Users,
   Settings,
-  LogOut,
+  Home,
   Menu,
   X,
   Store,
@@ -18,6 +19,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
+  { href: "/admin/home", label: "Page d'accueil", icon: Home },
   { href: "/admin/products", label: "Produits", icon: Package },
   { href: "/admin/orders", label: "Commandes", icon: ShoppingCart },
   { href: "/admin/customers", label: "Clients", icon: Users },
@@ -34,8 +36,8 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-ink text-chalk lg:flex">
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-charcoal px-4 lg:hidden">
-        <Link href="/admin" className="flex items-center gap-2">
-          <span className="font-display text-lg font-bold tracking-wider text-mustard">P_O</span>
+        <Link href="/admin" className="flex items-center gap-2" aria-label="Tableau de bord pure_original">
+          <Image src="/images/logo.webp" alt="pure_original" width={34} height={34} className="h-8 w-8 object-contain" priority />
           <span className="text-[10px] uppercase tracking-[0.18em] text-muted">Admin</span>
         </Link>
         <button
@@ -61,8 +63,8 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-line px-4">
-          <Link href="/admin" className="flex items-center gap-2">
-            <span className="font-display text-xl font-bold tracking-wider text-mustard">P_O</span>
+          <Link href="/admin" className="flex items-center gap-2.5" aria-label="Tableau de bord pure_original">
+            <Image src="/images/logo.webp" alt="pure_original" width={44} height={44} className="h-11 w-11 object-contain" priority />
             <span className="text-[11px] uppercase tracking-[0.18em] text-muted">Admin</span>
           </Link>
           <button
@@ -100,15 +102,12 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         <div className="space-y-1 border-t border-line p-3">
           <Link
             href="/"
+            target="_blank"
             className="flex items-center gap-3 rounded px-3 py-2.5 text-sm font-bold uppercase tracking-[0.1em] text-chalk/60 transition-colors hover:bg-surface hover:text-mustard"
           >
             <Store size={17} />
             <span>Voir la boutique</span>
           </Link>
-          <button className="flex w-full items-center gap-3 rounded px-3 py-2.5 text-sm font-bold uppercase tracking-[0.1em] text-danger transition-colors hover:bg-danger/10">
-            <LogOut size={17} />
-            <span>Se déconnecter</span>
-          </button>
         </div>
       </aside>
 

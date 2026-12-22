@@ -9,6 +9,7 @@ import { Menu, X, Heart, ShoppingBag, Search, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SearchOverlay } from "@/components/store/SearchOverlay";
 import { CartDrawer } from "@/components/store/CartDrawer";
+import { useCart } from "@/components/providers/CartProvider";
 
 type CategoryLink = { name: string; slug: string };
 const mainLinks = [
@@ -18,8 +19,9 @@ const mainLinks = [
   { href: "/contact", label: "CONTACT" },
 ];
 
-export function Header({ initialCount, categories }: { initialCount: number; categories: CategoryLink[] }) {
+export function Header({ categories }: { categories: CategoryLink[] }) {
   const pathname = usePathname();
+  const { count } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -38,7 +40,7 @@ export function Header({ initialCount, categories }: { initialCount: number; cat
         <div className="site-container flex h-16 items-center justify-between gap-4 sm:h-20">
           <button onClick={() => setMenuOpen(true)} aria-label="Ouvrir le menu" className="flex h-10 w-10 items-center justify-center border border-line text-chalk lg:hidden"><Menu size={20} /></button>
           <Link href="/" className="relative h-11 w-11 shrink-0 sm:h-14 sm:w-14" aria-label="Accueil pure_original">
-            <Image src="/images/logo.webp" alt="pure_original — frip & vintage" fill sizes="56px" priority className="object-contain" />
+            <Image src="/images/logo.webp" alt="pure_original — vestes & doudounes" fill sizes="56px" priority className="object-contain" />
           </Link>
           <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7" aria-label="Navigation principale">
             {mainLinks.map((link) => (
@@ -61,7 +63,7 @@ export function Header({ initialCount, categories }: { initialCount: number; cat
             <button onClick={() => setSearchOpen(true)} aria-label="Rechercher" className="flex h-10 w-10 items-center justify-center border border-line text-chalk transition-colors hover:border-mustard hover:text-mustard"><Search size={18} /></button>
             <Link href="/wishlist" aria-label="Favoris" className="hidden h-10 w-10 items-center justify-center border border-line text-chalk transition-colors hover:border-mustard hover:text-mustard sm:flex"><Heart size={18} /></Link>
             <button onClick={() => setCartOpen(true)} aria-label="Ouvrir le panier" className="relative flex h-10 items-center gap-2 border border-mustard bg-mustard px-3 text-ink transition-transform hover:-translate-y-0.5">
-              <ShoppingBag size={18} /><span className="text-xs font-bold">0</span>
+              <ShoppingBag size={18} /><span className="text-xs font-bold">{count}</span>
             </button>
           </div>
         </div>

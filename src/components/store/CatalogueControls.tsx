@@ -4,15 +4,11 @@ import { useEffect, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X, Search, ChevronDown, Check } from "lucide-react";
 import { cn, formatMoney } from "@/lib/utils";
-import { SIZES } from "@/lib/constants";
+import { SIZES, CONDITION_LABELS } from "@/lib/constants";
 
 type Facet = { name: string; slug: string };
-type Facets = { conditions: string[]; colors: string[]; brands: string[]; minPrice: number; maxPrice: number };
-const conditionLabels: Record<string, string> = {
-  LIKE_NEW: "Comme neuf",
-  GOOD: "Bon état",
-  VINTAGE: "Vintage",
-};
+type BrandFacet = { name: string; count: number };
+type Facets = { conditions: string[]; colors: string[]; brands: BrandFacet[]; minPrice: number; maxPrice: number };
 
 export function CatalogueControls({
   categories,
@@ -65,7 +61,7 @@ export function CatalogueControls({
     activeChips.push({ label: category?.name ?? current("category"), key: "category", value: null });
   }
   for (const size of list("sizes")) activeChips.push({ label: `Taille ${size}`, key: "sizes", value: size });
-  for (const condition of list("condition")) activeChips.push({ label: conditionLabels[condition] ?? condition, key: "condition", value: condition });
+  for (const condition of list("condition")) activeChips.push({ label: CONDITION_LABELS[condition] ?? condition, key: "condition", value: condition });
   for (const color of list("color")) activeChips.push({ label: color, key: "color", value: color });
   for (const brand of list("brand")) activeChips.push({ label: brand, key: "brand", value: brand });
   if (current("min") || current("max")) {
@@ -100,6 +96,29 @@ export function CatalogueControls({
           />
         </div>
       </div>
+
+      {facets.brands.length > 0 && (
+        <FilterGroup title="Marque">
+          <div className="space-y-1.5">
+            {facets.brands.map((brand) => (
+              <button
+                key={brand.name}
+                onClick={() => toggle("brand", brand.name)}
+                className={cn(
+                  "flex w-full items-center justify-between text-left text-sm py-1",
+                  list("brand").includes(brand.name) ? "text-mustard" : "text-muted hover:text-chalk",
+                )}
+              >
+                <span>{brand.name}</span>
+                <span className="flex items-center gap-2 text-[10px] uppercase tracking-wider">
+                  {brand.count}
+                  {list("brand").includes(brand.name) && <Check size={14} />}
+                </span>
+              </button>
+            ))}
+          </div>
+        </FilterGroup>
+      )}
 
       <FilterGroup title="Catégorie">
         <div className="space-y-1.5">
@@ -177,7 +196,7 @@ export function CatalogueControls({
             {facets.conditions.map((condition) => (
               <label key={condition} className="flex cursor-pointer items-center gap-3 text-sm text-muted hover:text-chalk">
                 <input type="checkbox" checked={list("condition").includes(condition)} onChange={() => toggle("condition", condition)} className="h-4 w-4 accent-[#F5B900]" />
-                {conditionLabels[condition] ?? condition}
+                {CONDITION_LABELS[condition] ?? condition}
               </label>
             ))}
           </div>
@@ -194,15 +213,6 @@ export function CatalogueControls({
         </FilterGroup>
       )}
 
-      {facets.brands.length > 0 && (
-        <FilterGroup title="Marque">
-          <div className="flex flex-wrap gap-1.5">
-            {facets.brands.map((brand) => (
-              <button key={brand} onClick={() => toggle("brand", brand)} className={cn("chip", list("brand").includes(brand) && "chip-active")}>{brand}</button>
-            ))}
-          </div>
-        </FilterGroup>
-      )}
     </div>
   );
 

@@ -95,7 +95,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                 window.location.href = `/search?q=${encodeURIComponent(query.trim())}`;
               }
             }}
-            placeholder="Rechercher vintage, t-shirts graphiques, denim…"
+            placeholder="Rechercher une marque, une veste, une doudoune…"
             className="flex-1 bg-transparent text-lg text-chalk outline-none placeholder:text-muted/60"
             aria-label="Rechercher des produits"
           />
@@ -109,7 +109,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
           {!loading && query.trim().length < 2 && (
             <div className="p-8 text-center">
               <p className="hand text-2xl text-mustard">Tu cherches quoi ?</p>
-              <p className="mt-2 text-sm text-muted">Essaie « denim », « hoodie », « graphique » ou une marque.</p>
+              <p className="mt-2 text-sm text-muted">Essaie « north face », « doudoune », « veste » ou une marque.</p>
             </div>
           )}
           {!loading && query.trim().length >= 2 && results.length === 0 && (
@@ -132,7 +132,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-chalk">{product.name}</p>
-                      <p className="text-xs text-muted">{product.category ?? "Vintage"}</p>
+                      <p className="text-xs text-muted">{product.category ?? "Hiver"}</p>
                     </div>
                     <div className="text-right">
                       <p className="text-sm font-bold text-mustard">{formatMoney(product.price)}</p>

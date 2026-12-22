@@ -5,12 +5,10 @@ import { getCategories, getProducts } from "@/lib/products";
 import { getHomeSettings, getStoreSettings } from "@/lib/settings";
 import { ProductCard } from "@/components/store/ProductCard";
 import { SectionHeading } from "@/components/store/SectionHeading";
+import { BrandWall } from "@/components/store/BrandWall";
 import {
-  ArrowMark,
-  CrownMark,
   GlobeMark,
   SplatterMark,
-  SwooshMark,
   StampMark,
   StarBurstMark,
   SprayCanMark,
@@ -18,7 +16,6 @@ import {
   ScribbleMark,
   ChalkCircleMark,
   RippedCornerMark,
-  CrumpledTapeMark,
   SparkMark,
 } from "@/components/brand/Marks";
 import {
@@ -40,7 +37,11 @@ export default async function HomePage() {
     getProducts({ featured: true, perPage: 4 }),
   ]);
 
-  const heroImage = newArrivals.products.find((product) => product.images[0])?.images[0]?.imageUrl;
+  const titleWords = home.hero.title.split(" ");
+  const instagramHandle = (() => {
+    const segment = store.social.instagram.split("/").filter(Boolean).pop() ?? "";
+    return segment && !segment.includes(".") ? `@${segment.replace(/^@/, "")}` : "@PURE_ORIGINAL";
+  })();
 
   return (
     <>
@@ -57,37 +58,40 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -right-24 -top-16 h-96 w-96">
           <GlobeMark className="h-full w-full opacity-[0.14]" />
         </div>
+        <ScribbleMark className="pointer-events-none absolute bottom-8 left-8 hidden h-10 w-48 -rotate-6 opacity-25 lg:block" />
+        <SprayDots className="absolute right-8 bottom-10 hidden h-24 w-24 opacity-40 lg:block" count={7} />
 
-        <div className="site-container relative grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div className="relative z-10">
-            <span className="yellow-strip inline-block px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-ink">
+        <div className="site-container relative py-16 sm:py-24 lg:py-28">
+          <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+            <span className="yellow-strip relative inline-flex items-center gap-2 px-4 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-ink">
+              <SparkMark className="h-3.5 w-3.5" />
               {home.hero.eyebrow}
             </span>
 
-            <div className="relative mt-6 h-16 w-24">
-              <CrownMark className="absolute inset-0 h-full w-full opacity-30" />
-            </div>
-
-            <h1 className="display mt-2 text-[clamp(3rem,9vw,7.5rem)] text-chalk">
-              {home.hero.title.split(" ").map((word, index) => (
-                <span
-                  key={`${word}-${index}`}
-                  className="relative mr-3 inline-block"
-                  style={{ transform: `rotate(${index % 2 === 0 ? -2.5 : 1.5}deg)` }}
-                >
-                  <span className={index === 3 ? "text-mustard" : ""}>{word}</span>
-                  {index === 3 && <SparkMark className="absolute -right-5 -top-2 h-6 w-6" />}
-                </span>
-              ))}
+            <h1 className="display mt-8 text-[clamp(3rem,10vw,8rem)] leading-[0.86] text-chalk">
+              {titleWords.map((word, index) => {
+                const isLast = index === titleWords.length - 1;
+                return (
+                  <span
+                    key={`${word}-${index}`}
+                    className={`relative mx-1.5 inline-block sm:mx-3 ${isLast ? "text-mustard" : ""}`}
+                    style={{ transform: `rotate(${index % 2 === 0 ? -2.5 : 1.5}deg)` }}
+                  >
+                    {word}
+                    {isLast && <SparkMark className="absolute -right-5 -top-2 h-6 w-6 sm:-right-7 sm:h-8 sm:w-8" />}
+                  </span>
+                );
+              })}
             </h1>
 
-            <div className="relative mt-5 max-w-xl">
-              <p className="hand absolute -top-8 left-6 text-3xl -rotate-3 text-mustard">unique, toujours.</p>
-              <SwooshMark className="absolute -bottom-2 left-0 h-4 w-44 opacity-80" />
+            <div className="relative mt-8 w-full max-w-2xl">
+              <p className="hand absolute -top-9 left-1/2 -translate-x-[85%] -rotate-3 whitespace-nowrap text-3xl text-mustard">
+                unique, toujours.
+              </p>
               <p className="text-base leading-relaxed text-muted sm:text-lg">{home.hero.subtitle}</p>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Link href={(home.hero.primaryCta?.href || '/shop')} className="btn-primary group text-sm">
                 {(home.hero.primaryCta?.label || 'ACHETER')}
                 <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -97,45 +101,35 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-5 text-[11px] uppercase tracking-[0.14em] text-muted">
-              <span className="flex items-center gap-2"><Sparkles size={14} className="text-mustard" /> Sélection à la main</span>
-              <span className="h-1 w-1 rotate-45 bg-mustard" />
-              <span>Pas de production de masse</span>
-              <span className="h-1 w-1 rotate-45 bg-mustard" />
-              <span>Usé, pas épuisé</span>
-            </div>
+            {home.hero.note.split("·").map((item) => item.trim()).filter(Boolean).length > 0 && (
+              <div className="mt-12 flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-line/70 pt-7 text-[11px] uppercase tracking-[0.14em] text-muted">
+                {home.hero.note.split("·").map((item) => item.trim()).filter(Boolean).map((item, index) => (
+                  <span key={item} className="flex items-center gap-2">
+                    {index === 0 ? <Sparkles size={14} className="text-mustard" /> : <span className="h-1 w-1 rotate-45 bg-mustard" />}
+                    {item}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
+        </div>
+      </section>
 
-          <div className="relative">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-lg">
-              <div className="absolute inset-0 rotate-3 border border-line bg-surface" />
-              <div className="tape absolute -top-4 left-1/2 z-30 h-10 w-32 -translate-x-1/2 rotate-3" />
-              {heroImage && (
-                <Image
-                  src={heroImage}
-                  alt="Pièce vintage sélectionnée à la main dans le rack pure_original"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 42vw"
-                  className="relative z-10 -rotate-2 object-cover"
-                />
-              )}
-              <ScribbleMark className="pointer-events-none absolute bottom-6 left-2 z-20 h-8 w-40 -rotate-6 opacity-50 mix-blend-screen" />
-              <div className="absolute -bottom-5 -left-3 z-20 sm:-left-8" style={{ transform: "rotate(-8deg)" }}>
-                <div className="relative paper-panel px-5 py-3 shadow-xl">
-                  <p className="display text-2xl text-ink">PORTÉ UNE FOIS.</p>
-                  <p className="hand text-2xl text-ink">aimé à nouveau.</p>
-                </div>
-              </div>
-              <div className="absolute -right-2 -top-6 z-20 rotate-6 sm:-right-8">
-                <StampMark label="100% UNIQUE" />
-                <StarBurstMark className="absolute -right-8 -top-6 h-10 w-10 -rotate-12 opacity-80" />
-              </div>
-              <CrumpledTapeMark className="absolute -bottom-8 right-2 z-20 h-12 w-28 rotate-12 opacity-80" />
-              <SprayCanMark className="absolute -left-10 bottom-2 z-20 hidden h-24 w-20 rotate-12 opacity-70 sm:block" />
-              <ArrowMark className="absolute -left-12 top-1/3 z-20 h-24 w-20 rotate-12 opacity-50" />
+      <section id="brands" className="relative overflow-hidden border-b border-line bg-ink py-14 sm:py-20">
+        <div className="pointer-events-none absolute inset-0 bg-grain opacity-20" />
+        <ScratchMark className="pointer-events-none absolute -right-10 top-6 h-16 w-56 -rotate-6 opacity-10" />
+        <div className="site-container relative">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div className="relative max-w-2xl">
+              <p className="eyebrow mb-2">les marques</p>
+              <h2 className="display text-3xl text-chalk sm:text-4xl lg:text-5xl">LES LABELS QU&apos;ON PORTE</h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
+                Des vestes et doudounes signées par les références de l&apos;outdoor et du streetwear.
+              </p>
             </div>
+            <p className="hand hidden -rotate-3 text-2xl text-mustard sm:block">toutes vérifiées.</p>
           </div>
+          <BrandWall />
         </div>
       </section>
 
@@ -159,7 +153,7 @@ export default async function HomePage() {
       <section className="relative border-y border-line bg-charcoal py-16 sm:py-20">
         <ScratchMark className="pointer-events-none absolute right-0 top-4 h-16 w-64 rotate-12 opacity-10" />
         <div className="site-container relative">
-          <SectionHeading eyebrow="choisis ton style" title={home.categoriesTitle} text={"Choisis ton style. Chaque pièce est unique."} href="/catalogue" linkLabel="TOUTES LES PIÈCES" />
+          <SectionHeading eyebrow="choisis ton style" title={home.categoriesTitle} text={"Choisis ta couche d'hiver. Chaque pièce est unique."} href="/catalogue" linkLabel="TOUTES LES PIÈCES" />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4">
             {categories.map((category, index) => (
               <Link
@@ -183,7 +177,7 @@ export default async function HomePage() {
                     <ChalkCircleMark className="absolute -left-3 -top-3 h-10 w-16 -rotate-6 opacity-0 transition-all duration-300 group-hover:opacity-90" />
                   </div>
                   <h3 className="display text-lg leading-none text-chalk transition-colors group-hover:text-mustard sm:text-xl">{category.name}</h3>
-                  <p className="mt-1 text-[10px] uppercase tracking-wider text-muted">{Number(((category as unknown) as { _count?: { products?: number } })._count?.products ?? 0)} pieces</p>
+                  <p className="mt-1 text-[10px] uppercase tracking-wider text-muted">{category._count?.products ?? 0} pièces</p>
                 </div>
                 <StarBurstMark className="absolute right-2 top-2 h-8 w-8 -rotate-12 opacity-0 transition-all duration-300 group-hover:rotate-12 group-hover:opacity-90" />
               </Link>
@@ -241,7 +235,7 @@ export default async function HomePage() {
             <div className="relative aspect-[4/3] overflow-hidden border border-line">
               <Image
                 src="/images/products/rack-neutral.jpg"
-                alt="Un rail de vêtements vintage sélectionnés à la main"
+                alt="Un rail de vestes et doudounes d'hiver sélectionnées à la main"
                 fill
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover"
@@ -261,13 +255,16 @@ export default async function HomePage() {
             <h2 className="display mt-3 text-4xl underline-mark inline-block sm:text-6xl">{home.storyTitle}</h2>
             <p className="mt-6 max-w-xl leading-relaxed text-muted">{home.storyText}</p>
             <div className="mt-8 grid max-w-xl grid-cols-2 gap-4">
-              {["Sélection à la main", "Surtout des pièces uniques", "État décrit honnêtement", "Meilleur pour la planète"].map((item) => (
+              {home.storyPoints.map((item) => (
                 <div key={item} className="flex items-start gap-2 border-t border-line pt-3 text-sm text-chalk">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-mustard" />
                   {item}
                 </div>
               ))}
             </div>
+            <Link href={(home.storyCta.href || "/catalogue")} className="btn-outline mt-8 text-xs">
+              {(home.storyCta.label || "EN SAVOIR PLUS")} <ArrowRight size={15} />
+            </Link>
           </div>
         </div>
       </section>
@@ -283,7 +280,7 @@ export default async function HomePage() {
             <p className="mt-3 max-w-lg text-sm text-muted">{home.socialText}</p>
           </div>
           <a href={store.social.instagram} target="_blank" rel="noopener noreferrer" className="btn-primary relative">
-            @PURE_ORIGINAL <ArrowRight size={16} />
+            {instagramHandle} <ArrowRight size={16} />
             <StarBurstMark className="pointer-events-none absolute -right-5 -top-6 h-8 w-8 rotate-12" />
           </a>
         </div>

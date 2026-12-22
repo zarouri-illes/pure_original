@@ -39,8 +39,8 @@ export default async function CataloguePage({ searchParams }: { searchParams: Pr
         <ScratchMark className="pointer-events-none absolute right-20 top-10 hidden h-10 w-40 rotate-12 opacity-20 sm:block" />
         <div className="relative">
           <StarBurstMark className="pointer-events-none absolute -left-10 top-8 h-12 w-12 -rotate-12 opacity-70" />
-          <p className="eyebrow">tout le rack</p>
-          <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">LE CATALOGUE</h1>
+          <p className="eyebrow">tout l&apos;hiver</p>
+          <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">LE CATALOGUE D&apos;HIVER</h1>
           <p className="mt-4 max-w-xl text-sm text-muted">Chaque pièce est sélectionnée à la main. La plupart sont uniques — si tu craques, n&apos;attends pas.</p>
         </div>
         <DrawScribble className="absolute bottom-0 left-1/3 hidden h-8 w-40 opacity-25 lg:block" />

@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { mockCategories, mockCollections, mockMessages, mockOrders, mockProducts } from "../src/lib/mock-data";
+import { mockCategories, mockCollections, mockMessages, mockOrderItems, mockOrders, mockProducts } from "../src/lib/mock-data";
 
 const esc = (value: unknown): string => {
   if (value === null || value === undefined) return "NULL";
@@ -15,9 +15,9 @@ const insert = (table: string, columns: string[], rows: unknown[][]) => {
 };
 
 const collectionMap: Record<string, string[]> = {
-  "new-arrivals": ["p1", "p2", "p3", "p7", "p8", "p10"],
-  "curated-drops": ["p1", "p4", "p6", "p7", "p9", "p11"],
-  "one-of-one": ["p6", "p7", "p12", "p13", "p15"],
+  "new-arrivals": ["p1", "p2", "p3", "p4", "p7", "p8", "p17", "p18", "p21", "p22"],
+  "curated-drops": ["p1", "p5", "p9", "p10", "p12", "p16", "p19", "p20"],
+  "one-of-one": ["p2", "p3", "p7", "p9", "p11", "p13", "p18"],
 };
 
 let sql = "-- Generated from src/lib/mock-data.ts by scripts/generate-seed.ts\n\n";
@@ -85,8 +85,16 @@ sql += insert(
     "address", "created_at", "updated_at",
   ],
   mockOrders.map((o) => [
-    o.id, o.orderNumber, o.status, o.paymentMethod, o.paymentStatus, o.total, 0, 0, o.total,
-    o.customerName, o.email, o.phone, o.wilaya, o.address, o.createdAt, o.createdAt,
+    o.id, o.orderNumber, o.status, o.paymentMethod, o.paymentStatus, o.subtotal, o.shippingTotal, o.discountTotal, o.total,
+    o.customerName, o.email, o.phone, o.wilaya, o.address, o.createdAt, o.updatedAt,
+  ]),
+);
+
+sql += insert(
+  "order_items",
+  ["id", "order_id", "product_id", "variant_id", "product_name", "variant_name", "unit_price", "quantity", "line_total"],
+  mockOrderItems.map((item) => [
+    item.id, item.orderId, item.productId, item.variantId, item.productName, item.variantName, item.unitPrice, item.quantity, item.lineTotal,
   ]),
 );
 

@@ -64,3 +64,8 @@ export function parseTags(value: string | null | undefined) {
 export function firstImage(images: { imageUrl: string }[]) {
   return images[0]?.imageUrl ?? "/images/products/tees-folded.jpg";
 }
+
+export function totalStock(product: { stockQuantity: number; sizeMode: string; variants: { stockQuantity: number }[] }) {
+  if (product.sizeMode === "MULTIPLE") return product.variants.reduce((sum, variant) => sum + variant.stockQuantity, 0);
+  return product.stockQuantity;
+}
