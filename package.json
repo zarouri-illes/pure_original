@@ -8,10 +8,21 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply pure-original-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply pure-original-db --remote",
+    "db:seed:local": "tsx scripts/generate-seed.ts && wrangler d1 execute pure-original-db --local --file=./seed.sql",
+    "db:seed:remote": "tsx scripts/generate-seed.ts && wrangler d1 execute pure-original-db --remote --file=./seed.sql"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
     "framer-motion": "^12.6.0",
     "lucide-react": "^0.468.0",
     "next": "^15.2.4",
@@ -21,15 +32,18 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^22.13.10",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.21",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^8.57.1",
     "eslint-config-next": "^15.5.29",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.3",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "wrangler": "^4.176.0"
   }
 }

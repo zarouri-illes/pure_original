@@ -14,17 +14,17 @@ export default function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">People</p>
-        <h1 className="display text-3xl underline-mark inline-block sm:text-4xl">Customers</h1>
+        <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Clients</p>
+        <h1 className="display text-3xl underline-mark inline-block sm:text-4xl">Clients</h1>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] border-collapse border border-line text-left">
           <thead>
             <tr className="bg-charcoal">
-              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Name</th>
-              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Email</th>
-              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Phone</th>
+              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Nom</th>
+              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">E-mail</th>
+              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Téléphone</th>
               <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Wilaya</th>
             </tr>
           </thead>
@@ -43,7 +43,7 @@ export default function AdminCustomersPage() {
 
       <div className="surface-card p-6">
         <h2 className="display text-lg text-chalk">Messages</h2>
-        <p className="mt-1 text-xs uppercase tracking-wider text-muted">Contact form submissions</p>
+        <p className="mt-1 text-xs uppercase tracking-wider text-muted">Messages du formulaire de contact</p>
         <div className="mt-4 space-y-4">
           {mockMessages.map((message) => (
             <div key={message.id} className="border-b border-line pb-4 last:border-0 last:pb-0">
@@ -59,7 +59,7 @@ export default function AdminCustomersPage() {
       </div>
 
       <p className="text-xs uppercase tracking-wider text-muted">
-        Frontend demo only — no backend connected yet.
+Démo frontend uniquement — aucun backend connecté pour l&apos;instant.
       </p>
     </div>
   );

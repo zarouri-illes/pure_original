@@ -22,20 +22,20 @@ export function ProductCard({ product, index = 0, saved = false }: { product: Pr
   const soldOut = stock <= 0;
   const low = !soldOut && stock <= 2;
   const tag = parseTags(product.tags)[0];
-  const label = soldOut ? "SOLD OUT" : low ? `RARE / ${stock} LEFT` : product.featured ? "RARE FIND" : tag ? tag.toUpperCase() : "ONE OF ONE";
+  const label = soldOut ? "ÉPUISÉ" : low ? `RARE / ${stock} RESTANTS` : product.featured ? "TROUVAILLE RARE" : tag ? tag.toUpperCase() : "PIÈCE UNIQUE";
   const discount = product.compareAtPrice && product.compareAtPrice > product.price ? Math.round((1 - product.price / product.compareAtPrice) * 100) : null;
 
   function quickAdd(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
     if (soldOut) return;
-    toast("Demo frontend only — cart ma kayench backend.", "error");
+    toast("Démo statique — le panier n'a pas encore de backend.", "error");
   }
   function toggleFavorite(e: React.MouseEvent) {
     e.preventDefault();
     e.stopPropagation();
     setIsSaved((v) => !v);
-    toast("Demo frontend only — wishlist ma tet7afech.", "error");
+    toast("Démo statique — les favoris ne sont pas encore enregistrés.", "error");
   }
 
   return (
@@ -47,7 +47,7 @@ export function ProductCard({ product, index = 0, saved = false }: { product: Pr
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span className={cn("absolute left-2 top-2 z-20 yellow-strip px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-ink transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105", soldOut && "opacity-90")}>{label}</span>
           {discount && !soldOut && <span className="absolute left-2 top-10 z-20 bg-danger px-2 py-1 text-[9px] font-black uppercase tracking-wider text-chalk">-{discount}%</span>}
-          <button onClick={toggleFavorite} aria-label="Save" className="absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center bg-ink/80 text-chalk backdrop-blur-sm transition-colors hover:text-mustard">
+          <button onClick={toggleFavorite} aria-label="Enregistrer" className="absolute right-2 top-2 z-20 flex h-8 w-8 items-center justify-center bg-ink/80 text-chalk backdrop-blur-sm transition-colors hover:text-mustard">
             <Heart size={16} className={cn(isSaved && "fill-mustard text-mustard")} />
           </button>
           <SplatterMark className="pointer-events-none absolute -bottom-2 -right-2 z-10 h-20 w-20 text-mustard opacity-0 transition-all duration-300 group-hover:-translate-y-2 group-hover:translate-x-1 group-hover:opacity-70" />
@@ -56,7 +56,7 @@ export function ProductCard({ product, index = 0, saved = false }: { product: Pr
             <path d="M110 12c48-3 88 12 96 42 8 31-30 54-88 58-57 4-104-12-108-42C6 40 48 16 104 13c26-2 50 2 66 11" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
           </svg>
           <div className="absolute inset-x-0 bottom-0 z-20 translate-y-full p-2 transition-transform duration-300 group-hover:translate-y-0">
-            <button onClick={quickAdd} disabled={soldOut} className="btn-primary w-full py-2.5 text-[10px]">{soldOut ? "SOLD OUT" : product.sizeMode === "NONE" ? "QUICK ADD" : "SELECT SIZE"}{!soldOut && <Plus size={14} />}</button>
+            <button onClick={quickAdd} disabled={soldOut} className="btn-primary w-full py-2.5 text-[10px]">{soldOut ? "ÉPUISÉ" : product.sizeMode === "NONE" ? "AJOUT RAPIDE" : "CHOISIR LA TAILLE"}{!soldOut && <Plus size={14} />}</button>
           </div>
         </div>
         <div className="pt-3">

@@ -7,11 +7,11 @@ export default function NotFound() {
       <CrownMark className="h-20 w-28" />
       <EmptyBagMark className="mt-6 h-32 w-32 opacity-50" />
       <h1 className="display mt-4 text-6xl sm:text-8xl">404</h1>
-      <p className="hand mt-2 text-3xl text-mustard">This piece isn&apos;t on the rack.</p>
-      <p className="mt-3 max-w-md text-sm text-muted">It may have sold out, moved, or never existed. There&apos;s plenty more to find.</p>
+      <p className="hand mt-2 text-3xl text-mustard">Cette pièce n&apos;est pas sur le rack.</p>
+      <p className="mt-3 max-w-md text-sm text-muted">Elle a peut-être été vendue, déplacée, ou n&apos;a jamais existé. Il reste plein d&apos;autres pièces à découvrir.</p>
       <div className="mt-8 flex gap-3">
-        <Link href="/" className="btn-primary">GO HOME</Link>
-        <Link href="/shop" className="btn-outline">SHOP ALL</Link>
+        <Link href="/" className="btn-primary">RETOUR À L&apos;ACCUEIL</Link>
+        <Link href="/catalogue" className="btn-outline">VOIR LE CATALOGUE</Link>
       </div>
     </div>
   );

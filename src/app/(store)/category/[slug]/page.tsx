@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const category = (await getCategories(false)).find((c) => c.slug === slug);
-  return { title: category?.name ?? "Category", description: category?.description ?? "Browse pure_original vintage clothing by category." };
+  return { title: category?.name ?? "Catégorie", description: category?.description ?? "Parcourez les vêtements vintage pure_original par catégorie." };
 }
 
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | undefined>>; }) {
@@ -27,14 +27,14 @@ export default async function CategoryPage({ params, searchParams }: { params: P
         {category.imageUrl && <Image src={category.imageUrl} alt={category.name} fill sizes="100vw" className="object-cover opacity-30" />}
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-transparent" />
         <div className="relative px-6 py-12 sm:px-10 sm:py-16">
-          <p className="eyebrow">el collection</p>
+          <p className="eyebrow">la collection</p>
           <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">{category.name}</h1>
           {category.description && <p className="mt-4 max-w-lg text-sm text-muted">{category.description}</p>}
-          <p className="mt-3 text-xs uppercase tracking-wider text-mustard">{products.length} pieces</p>
+          <p className="mt-3 text-xs uppercase tracking-wider text-mustard">{products.length} pièces</p>
         </div>
       </div>
       {products.length === 0 ? (
-        <EmptyState title="RAK KHAYEB DORKA" text="No pieces here right now. Check back soon." actionHref="/shop" actionLabel="CHRI KOULCH" />
+        <EmptyState title="RIEN POUR L'INSTANT" text="Aucune pièce ici pour le moment. Reviens bientôt." actionHref="/catalogue" actionLabel="VOIR LE CATALOGUE" />
       ) : (
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
           {products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}

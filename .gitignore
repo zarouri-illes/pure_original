@@ -4,3 +4,8 @@ node_modules
 .env.*
 .DS_Store
 *.log
+.open-next
+.wrangler
+.dev.vars
+seed.sql
+cloudflare-env.d.ts

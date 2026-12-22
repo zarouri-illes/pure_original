@@ -95,7 +95,7 @@ export function IntroOverlay() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.9, duration: 0.4 }}
             >
-              one of one
+              pièce unique
             </motion.p>
           </motion.div>
 
@@ -105,7 +105,7 @@ export function IntroOverlay() {
             transition={{ delay: 1.1 }}
             className="hand mt-3 text-2xl text-mustard"
           >
-            thrift & vintage, unfiltered.
+            frip & vintage, sans filtre.
           </motion.p>
 
           <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.2, duration: 0.5 }} className="mt-3 w-48 origin-center">
@@ -113,7 +113,7 @@ export function IntroOverlay() {
           </motion.div>
 
           <button onClick={() => setLeaving(true)} className="mt-8 text-[10px] uppercase tracking-[0.2em] text-muted hover:text-chalk">
-            Tap to skip
+Appuie pour passer
           </button>
         </motion.div>
       )}

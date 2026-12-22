@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 type SearchParams = Record<string, string | string[] | undefined>;
 function value(params: SearchParams, key: string) { const raw = params[key]; return typeof raw === "string" ? raw : undefined; }
 
-export default async function ShopPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+export default async function CataloguePage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const params = await searchParams;
   const sizes = value(params, "sizes")?.split(",").filter(Boolean);
   const condition = value(params, "condition")?.split(",").filter(Boolean);
@@ -29,19 +29,19 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   function pageHref(target: number) {
     const next = new URLSearchParams();
     for (const [key, entry] of Object.entries(params)) { if (typeof entry === "string") next.set(key, entry); }
-    next.set("page", String(target)); return `/shop?${next.toString()}`;
+    next.set("page", String(target)); return `/catalogue?${next.toString()}`;
   }
   return (
     <div className="site-container pb-12">
-      <Breadcrumbs items={[{ label: value(params, "category") ? "Category" : "Shop" }]} />
+      <Breadcrumbs items={[{ label: value(params, "category") ? "Catégorie" : "Catalogue" }]} />
       <div className="relative mb-8 flex flex-wrap items-end justify-between gap-4">
         <SprayDots className="absolute -right-2 -top-4 h-24 w-24 opacity-50" count={7} />
         <ScratchMark className="pointer-events-none absolute right-20 top-10 hidden h-10 w-40 rotate-12 opacity-20 sm:block" />
         <div className="relative">
           <StarBurstMark className="pointer-events-none absolute -left-10 top-8 h-12 w-12 -rotate-12 opacity-70" />
-          <p className="eyebrow">el rack kamel</p>
-          <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">CHRI KOULCH</h1>
-          <p className="mt-4 max-w-xl text-sm text-muted">Every piece is hand-picked. Most are one-of-one — if you love it, don&apos;t wait.</p>
+          <p className="eyebrow">tout le rack</p>
+          <h1 className="display mt-2 text-5xl underline-mark inline-block sm:text-7xl">LE CATALOGUE</h1>
+          <p className="mt-4 max-w-xl text-sm text-muted">Chaque pièce est sélectionnée à la main. La plupart sont uniques — si tu craques, n&apos;attends pas.</p>
         </div>
         <DrawScribble className="absolute bottom-0 left-1/3 hidden h-8 w-40 opacity-25 lg:block" />
       </div>
@@ -49,7 +49,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         <CatalogueControls categories={categories.map((c) => ({ name: c.name, slug: c.slug }))} facets={{ conditions: facets.conditions, colors: facets.colors, brands: facets.brands, minPrice: facets.minPrice, maxPrice: facets.maxPrice }} resultCount={total} />
         <div>
           {products.length === 0 ? (
-            <EmptyState title="NOTHING HERE YET" text="No pieces match those filters. Try clearing a few to see more of the rack." actionHref="/shop" actionLabel="CLEAR FILTERS" />
+            <EmptyState title="RIEN POUR L'INSTANT" text="Aucune pièce ne correspond à ces filtres. Essaie d'en retirer quelques-uns pour voir plus de pièces." actionHref="/catalogue" actionLabel="EFFACER LES FILTRES" />
           ) : (
             <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
               {products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
@@ -57,11 +57,11 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
           )}
           {pages > 1 && (
             <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
-              <Link href={pageHref(Math.max(1, page - 1))} aria-disabled={page === 1} className={cn("btn-outline btn-sm", page === 1 && "pointer-events-none opacity-40")}><ChevronLeft size={14} /> PREV</Link>
+              <Link href={pageHref(Math.max(1, page - 1))} aria-disabled={page === 1} className={cn("btn-outline btn-sm", page === 1 && "pointer-events-none opacity-40")}><ChevronLeft size={14} /> PRÉCÉDENT</Link>
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                 <Link key={n} href={pageHref(n)} aria-current={n === page ? "page" : undefined} className={cn("flex h-9 w-9 items-center justify-center border text-xs font-bold", n === page ? "border-mustard bg-mustard text-ink" : "border-line text-muted hover:border-mustard hover:text-mustard")}>{n}</Link>
               ))}
-              <Link href={pageHref(Math.min(pages, page + 1))} aria-disabled={page === pages} className={cn("btn-outline btn-sm", page === pages && "pointer-events-none opacity-40")}>NEXT <ChevronRight size={14} /></Link>
+              <Link href={pageHref(Math.min(pages, page + 1))} aria-disabled={page === pages} className={cn("btn-outline btn-sm", page === pages && "pointer-events-none opacity-40")}>SUIVANT <ChevronRight size={14} /></Link>
             </nav>
           )}
         </div>

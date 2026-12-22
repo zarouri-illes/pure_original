@@ -1,22 +1,22 @@
 import { z } from "zod";
 
 export const registerSchema = z.object({
-  name: z.string().trim().min(2, "Enter your name.").max(80),
-  email: z.string().trim().email("Enter a valid email."),
-  password: z.string().min(8, "Use at least 8 characters."),
+  name: z.string().trim().min(2, "Entrez votre nom.").max(80),
+  email: z.string().trim().email("Entrez une adresse e-mail valide."),
+  password: z.string().min(8, "Utilisez au moins 8 caractères."),
   phone: z.string().trim().max(30).optional().or(z.literal("")),
 });
 
 export const loginSchema = z.object({
-  email: z.string().trim().email("Enter a valid email."),
-  password: z.string().min(1, "Enter your password."),
+  email: z.string().trim().email("Entrez une adresse e-mail valide."),
+  password: z.string().min(1, "Entrez votre mot de passe."),
 });
 
 export const checkoutSchema = z.object({
-  customerName: z.string().trim().min(2, "Enter your full name.").max(100),
-  customerEmail: z.string().trim().email("Enter a valid email."),
-  customerPhone: z.string().trim().min(6, "Enter a valid phone number.").max(30),
-  shippingAddress: z.string().trim().min(8, "Enter your full delivery address.").max(300),
+  customerName: z.string().trim().min(2, "Entrez votre nom complet.").max(100),
+  customerEmail: z.string().trim().email("Entrez une adresse e-mail valide."),
+  customerPhone: z.string().trim().min(6, "Entrez un numéro de téléphone valide.").max(30),
+  shippingAddress: z.string().trim().min(8, "Entrez votre adresse de livraison complète.").max(300),
   paymentMethod: z.string().min(1),
   customerNote: z.string().trim().max(500).optional().or(z.literal("")),
   discountCode: z.string().trim().max(40).optional().or(z.literal("")),
@@ -26,13 +26,13 @@ export const contactSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email(),
   subject: z.string().trim().max(120).optional().or(z.literal("")),
-  message: z.string().trim().min(10, "Tell us a little more.").max(2000),
+  message: z.string().trim().min(10, "Dites-nous en un peu plus.").max(2000),
   website: z.string().max(0).optional().or(z.literal("")),
 });
 
 export const productSchema = z.object({
   name: z.string().trim().min(2),
-  slug: z.string().trim().min(2).regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers and hyphens."),
+  slug: z.string().trim().min(2).regex(/^[a-z0-9-]+$/, "Utilisez des minuscules, des chiffres et des tirets."),
   description: z.string().trim().min(10),
   price: z.coerce.number().int().min(0),
   compareAtPrice: z.coerce.number().int().min(0).optional().or(z.literal("")),

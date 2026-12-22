@@ -8,6 +8,11 @@ import { SIZES } from "@/lib/constants";
 
 type Facet = { name: string; slug: string };
 type Facets = { conditions: string[]; colors: string[]; brands: string[]; minPrice: number; maxPrice: number };
+const conditionLabels: Record<string, string> = {
+  LIKE_NEW: "Comme neuf",
+  GOOD: "Bon état",
+  VINTAGE: "Vintage",
+};
 
 export function CatalogueControls({
   categories,
@@ -59,8 +64,8 @@ export function CatalogueControls({
     const category = categories.find((item) => item.slug === current("category"));
     activeChips.push({ label: category?.name ?? current("category"), key: "category", value: null });
   }
-  for (const size of list("sizes")) activeChips.push({ label: `Size ${size}`, key: "sizes", value: size });
-  for (const condition of list("condition")) activeChips.push({ label: condition, key: "condition", value: condition });
+  for (const size of list("sizes")) activeChips.push({ label: `Taille ${size}`, key: "sizes", value: size });
+  for (const condition of list("condition")) activeChips.push({ label: conditionLabels[condition] ?? condition, key: "condition", value: condition });
   for (const color of list("color")) activeChips.push({ label: color, key: "color", value: color });
   for (const brand of list("brand")) activeChips.push({ label: brand, key: "brand", value: brand });
   if (current("min") || current("max")) {
@@ -70,36 +75,36 @@ export function CatalogueControls({
       value: null,
     });
   }
-  if (current("inStock") === "true") activeChips.push({ label: "In stock", key: "inStock", value: null });
+  if (current("inStock") === "true") activeChips.push({ label: "En stock", key: "inStock", value: null });
 
   const sortOptions = [
-    { value: "featured", label: "Featured" },
-    { value: "newest", label: "Newest" },
-    { value: "price-asc", label: "Price: low to high" },
-    { value: "price-desc", label: "Price: high to low" },
-    { value: "name", label: "Name A–Z" },
+    { value: "featured", label: "Sélection" },
+    { value: "newest", label: "Nouveautés" },
+    { value: "price-asc", label: "Prix : croissant" },
+    { value: "price-desc", label: "Prix : décroissant" },
+    { value: "name", label: "Nom A–Z" },
   ];
 
   const controls = (
     <div className="space-y-6">
       <div>
-        <label className="field-label" htmlFor="catalogue-search">Search the rack</label>
+        <label className="field-label" htmlFor="catalogue-search">Rechercher dans le catalogue</label>
         <div className="relative">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             id="catalogue-search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Name, brand, keyword…"
+            placeholder="Nom, marque, mot-clé…"
             className="field pl-9"
           />
         </div>
       </div>
 
-      <FilterGroup title="Category">
+      <FilterGroup title="Catégorie">
         <div className="space-y-1.5">
           <button onClick={() => update("category", null)} className={cn("flex w-full items-center justify-between text-left text-sm py-1", !current("category") ? "text-mustard" : "text-muted hover:text-chalk")}>
-            All categories {!current("category") && <Check size={14} />}
+            Toutes les catégories {!current("category") && <Check size={14} />}
           </button>
           {categories.map((category) => (
             <button
@@ -113,7 +118,7 @@ export function CatalogueControls({
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Size">
+      <FilterGroup title="Taille">
         <div className="flex flex-wrap gap-1.5">
           {SIZES.map((size) => (
             <button
@@ -127,7 +132,7 @@ export function CatalogueControls({
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Price">
+      <FilterGroup title="Prix">
         <div className="flex items-center gap-2">
           <input
             type="number"
@@ -137,7 +142,7 @@ export function CatalogueControls({
             onBlur={(event) => update("min", event.target.value || null)}
             placeholder={String(facets.minPrice / 100)}
             className="field px-2 py-2 text-xs"
-            aria-label="Minimum price"
+            aria-label="Prix minimum"
           />
           <span className="text-muted">–</span>
           <input
@@ -148,13 +153,13 @@ export function CatalogueControls({
             onBlur={(event) => update("max", event.target.value || null)}
             placeholder={String(facets.maxPrice / 100)}
             className="field px-2 py-2 text-xs"
-            aria-label="Maximum price"
+            aria-label="Prix maximum"
           />
         </div>
-        <p className="mt-2 text-[10px] text-muted">Values in {formatMoney(0).split(" ").pop()}</p>
+        <p className="mt-2 text-[10px] text-muted">Valeurs en {formatMoney(0).split(" ").pop()}</p>
       </FilterGroup>
 
-      <FilterGroup title="Availability">
+      <FilterGroup title="Disponibilité">
         <label className="flex cursor-pointer items-center gap-3 text-sm text-muted">
           <input
             type="checkbox"
@@ -162,17 +167,17 @@ export function CatalogueControls({
             onChange={(event) => update("inStock", event.target.checked ? "true" : null)}
             className="h-4 w-4 accent-[#F5B900]"
           />
-          In stock only
+          En stock uniquement
         </label>
       </FilterGroup>
 
       {facets.conditions.length > 0 && (
-        <FilterGroup title="Condition">
+        <FilterGroup title="État">
           <div className="space-y-1.5">
             {facets.conditions.map((condition) => (
               <label key={condition} className="flex cursor-pointer items-center gap-3 text-sm text-muted hover:text-chalk">
                 <input type="checkbox" checked={list("condition").includes(condition)} onChange={() => toggle("condition", condition)} className="h-4 w-4 accent-[#F5B900]" />
-                {condition}
+                {conditionLabels[condition] ?? condition}
               </label>
             ))}
           </div>
@@ -180,7 +185,7 @@ export function CatalogueControls({
       )}
 
       {facets.colors.length > 0 && (
-        <FilterGroup title="Colour">
+        <FilterGroup title="Couleur">
           <div className="flex flex-wrap gap-1.5">
             {facets.colors.map((color) => (
               <button key={color} onClick={() => toggle("color", color)} className={cn("chip", list("color").includes(color) && "chip-active")}>{color}</button>
@@ -190,7 +195,7 @@ export function CatalogueControls({
       )}
 
       {facets.brands.length > 0 && (
-        <FilterGroup title="Brand">
+        <FilterGroup title="Marque">
           <div className="flex flex-wrap gap-1.5">
             {facets.brands.map((brand) => (
               <button key={brand} onClick={() => toggle("brand", brand)} className={cn("chip", list("brand").includes(brand) && "chip-active")}>{brand}</button>
@@ -203,17 +208,17 @@ export function CatalogueControls({
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-y border-line py-4 lg:col-span-2">
         <div className="flex items-center gap-3">
           <button onClick={() => setMobileOpen(true)} className="btn-outline btn-sm lg:hidden">
-            <SlidersHorizontal size={14} /> FILTERS
+            <SlidersHorizontal size={14} /> FILTRES
           </button>
           <p className={cn("text-xs uppercase tracking-wider text-muted", pending && "opacity-50")}>
-            {resultCount} {resultCount === 1 ? "piece" : "pieces"}
+            {resultCount} {resultCount > 1 ? "pièces" : "pièce"}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <label htmlFor="sort" className="text-[11px] uppercase tracking-wider text-muted">Sort</label>
+          <label htmlFor="sort" className="text-[11px] uppercase tracking-wider text-muted">Trier</label>
           <div className="relative">
             <select
               id="sort"
@@ -231,7 +236,7 @@ export function CatalogueControls({
       </div>
 
       {activeChips.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 py-4">
+        <div className="flex flex-wrap items-center gap-2 py-4 lg:col-span-2">
           {activeChips.map((chip, index) => (
             <button
               key={`${chip.label}-${index}`}
@@ -252,14 +257,14 @@ export function CatalogueControls({
             onClick={() => startTransition(() => router.push(pathname, { scroll: false }))}
             className="text-[11px] uppercase tracking-wider text-muted underline underline-offset-4 hover:text-danger"
           >
-            Clear all
+            Tout effacer
           </button>
         </div>
       )}
 
       <aside className="sticky top-24 hidden max-h-[calc(100vh-8rem)] overflow-y-auto border border-line bg-charcoal p-5 lg:block">
         <div className="mb-5 flex items-center justify-between border-b border-line pb-4">
-          <h2 className="display text-xl text-chalk">FILTERS</h2>
+          <h2 className="display text-xl text-chalk">FILTRES</h2>
           <SlidersHorizontal size={16} className="text-mustard" />
         </div>
         {controls}
@@ -269,11 +274,11 @@ export function CatalogueControls({
         <div className="fixed inset-0 z-[90] bg-black/80 lg:hidden" onClick={() => setMobileOpen(false)}>
           <div className="absolute bottom-0 max-h-[85vh] w-full overflow-y-auto border-t border-line bg-charcoal p-6" onClick={(event) => event.stopPropagation()}>
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="display text-2xl">FILTERS</h2>
-              <button onClick={() => setMobileOpen(false)} aria-label="Close filters"><X size={24} /></button>
+              <h2 className="display text-2xl">FILTRES</h2>
+              <button onClick={() => setMobileOpen(false)} aria-label="Fermer les filtres"><X size={24} /></button>
             </div>
             {controls}
-            <button onClick={() => setMobileOpen(false)} className="btn-primary mt-8 w-full">SHOW {resultCount} PIECES</button>
+            <button onClick={() => setMobileOpen(false)} className="btn-primary mt-8 w-full">AFFICHER {resultCount} PIÈCES</button>
           </div>
         </div>
       )}

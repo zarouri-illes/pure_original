@@ -23,22 +23,22 @@ export async function Footer() {
           <div>
             <h4 className="eyebrow text-xl">{settings.footer.shopTitle}</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
-              <li><Link href="/shop" className="hover:text-mustard">All products</Link></li>
-              <li><Link href="/shop?sort=newest" className="hover:text-mustard">New arrivals</Link></li>
-              <li><Link href="/collection/curated-drops" className="hover:text-mustard">Curated drops</Link></li>
-              <li><Link href="/wishlist" className="hover:text-mustard">Favourites</Link></li>
+              <li><Link href="/catalogue" className="hover:text-mustard">Tous les produits</Link></li>
+              <li><Link href="/catalogue?sort=newest" className="hover:text-mustard">Nouveautés</Link></li>
+              <li><Link href="/collection/curated-drops" className="hover:text-mustard">Sélections du moment</Link></li>
+              <li><Link href="/wishlist" className="hover:text-mustard">Favoris</Link></li>
             </ul>
           </div>
           <div>
             <h4 className="eyebrow text-xl">{settings.footer.helpTitle}</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
-              <li><Link href="/contact" className="hover:text-mustard">Contact us</Link></li>
+              <li><Link href="/contact" className="hover:text-mustard">Nous contacter</Link></li>
               <li><Link href="/faq" className="hover:text-mustard">FAQ</Link></li>
-              <li><Link href="/shipping-returns" className="hover:text-mustard">Shipping & returns</Link></li>
+              <li><Link href="/shipping-returns" className="hover:text-mustard">Livraison & retours</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="eyebrow text-xl">GET IN TOUCH</h4>
+            <h4 className="eyebrow text-xl">NOUS CONTACTER</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
               <li><a href={`mailto:${settings.email}`} className="hover:text-mustard">{settings.email}</a></li>
               <li><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:text-mustard">{settings.phone}</a></li>
@@ -48,11 +48,11 @@ export async function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {settings.name}. Thrift & vintage. Koul l7ou9ou9 ma7fouda.</p>
+          <p>© {new Date().getFullYear()} {settings.name}. Frip & vintage. Tous droits réservés.</p>
           <div className="flex flex-wrap gap-5">
-            <Link href="/privacy" className="hover:text-mustard">Privacy policy</Link>
-            <Link href="/terms" className="hover:text-mustard">Terms & conditions</Link>
-            <Link href="/shipping-returns" className="hover:text-mustard">Shipping & returns</Link>
+            <Link href="/privacy" className="hover:text-mustard">Politique de confidentialité</Link>
+            <Link href="/terms" className="hover:text-mustard">Conditions d&apos;utilisation</Link>
+            <Link href="/shipping-returns" className="hover:text-mustard">Livraison & retours</Link>
           </div>
         </div>
       </div>

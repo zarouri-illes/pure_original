@@ -9,7 +9,7 @@ export function SectionHeading({
   title,
   text,
   href,
-  linkLabel = "VIEW ALL",
+  linkLabel = "VOIR TOUT",
   className,
 }: {
   eyebrow?: string;
@@ -43,9 +43,9 @@ export function SectionHeading({
 
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 py-5 text-[11px] uppercase tracking-wider text-muted">
+    <nav aria-label="Fil d'Ariane" className="flex flex-wrap items-center gap-1.5 py-5 text-[11px] uppercase tracking-wider text-muted">
       <Link href="/" className="flex items-center gap-1.5 hover:text-mustard">
-        <Home size={13} /> HOME
+        <Home size={13} /> ACCUEIL
       </Link>
       {items.map((item) => (
         <span key={item.label} className="flex items-center gap-1.5">

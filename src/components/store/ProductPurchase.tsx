@@ -35,13 +35,13 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
   const discount = product.compareAtPrice && product.compareAtPrice > product.price ? Math.round((1 - product.price / product.compareAtPrice) * 100) : null;
 
   function add() {
-    if (selectedSize) { toast("Khtar taille lwel.", "error"); return; }
-    toast("Added to bag (demo).", "success");
+    if (selectedSize) { toast("Choisis d'abord une taille.", "error"); return; }
+    toast("Ajouté au panier (démo).", "success");
   }
-  function toggleFavorite() { setIsSaved((v) => !v); toast(isSaved ? "Removed from saved." : "Saved.", "success"); }
+  function toggleFavorite() { setIsSaved((v) => !v); toast(isSaved ? "Retiré des favoris." : "Ajouté aux favoris.", "success"); }
 
   const details: { label: string; value: string | null | undefined }[] = [
-    { label: "Condition", value: conditionLabels[product.condition] ?? product.condition },
+    { label: "État", value: conditionLabels[product.condition] ?? product.condition },
     { label: "Marque", value: product.brand },
     { label: "Couleur", value: product.color },
     { label: "Matière", value: product.material },
@@ -83,7 +83,7 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
 
       <p className={cn("mt-4 flex items-center gap-2 text-sm font-semibold", soldOut ? "text-danger" : stock <= product.lowStockThreshold ? "text-mustard" : "text-success")}>
         <span className={cn("h-2 w-2 rotate-45", soldOut ? "bg-danger" : stock <= product.lowStockThreshold ? "bg-mustard" : "bg-success")} />
-        {soldOut ? "Mchat — sold out" : stock <= product.lowStockThreshold ? `B9a ghir ${stock}` : "Kayna — disponible"}
+        {soldOut ? "Épuisé" : stock <= product.lowStockThreshold ? `Plus que ${stock} en stock` : "Disponible"}
       </p>
 
       <p className="mt-6 border-t border-line pt-6 text-sm leading-relaxed text-muted">{product.description}</p>
@@ -92,7 +92,7 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
         <div className="mt-7">
           <div className="mb-3 flex items-center justify-between">
             <p className="field-label mb-0">Taille</p>
-            <span className="text-xs text-muted">{activeVariant?.name ?? (product.singleSize || "Khtar taille")}</span>
+            <span className="text-xs text-muted">{activeVariant?.name ?? (product.singleSize || "Choisir une taille")}</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {product.variants.map((variant) => {
@@ -122,20 +122,20 @@ export function ProductPurchase({ product, saved }: { product: Product; saved: b
 
       <div className="mt-7 flex flex-wrap items-stretch gap-3">
         <div className="flex items-center border border-line">
-          <button aria-label="Decrease quantity" className="px-3 py-3 text-chalk hover:text-mustard disabled:opacity-40" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}><Minus size={16} /></button>
+          <button aria-label="Diminuer la quantité" className="px-3 py-3 text-chalk hover:text-mustard disabled:opacity-40" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}><Minus size={16} /></button>
           <span className="min-w-10 text-center text-sm font-bold">{quantity}</span>
-          <button aria-label="Increase quantity" className="px-3 py-3 text-chalk hover:text-mustard disabled:opacity-40" disabled={soldOut || quantity >= Math.max(1, stock)} onClick={() => setQuantity((q) => Math.min(stock || 1, q + 1))}><Plus size={16} /></button>
+          <button aria-label="Augmenter la quantité" className="px-3 py-3 text-chalk hover:text-mustard disabled:opacity-40" disabled={soldOut || quantity >= Math.max(1, stock)} onClick={() => setQuantity((q) => Math.min(stock || 1, q + 1))}><Plus size={16} /></button>
         </div>
-        <button onClick={add} disabled={!canAdd} className="btn-primary min-w-0 flex-1 py-3.5">{soldOut ? "SOLD OUT" : "ZID L SAC"}</button>
-        <button onClick={toggleFavorite} aria-label="Save" className={cn("flex w-[54px] shrink-0 items-center justify-center border transition-colors", isSaved ? "border-mustard text-mustard" : "border-line text-muted hover:border-mustard hover:text-mustard")}>
+        <button onClick={add} disabled={!canAdd} className="btn-primary min-w-0 flex-1 py-3.5">{soldOut ? "ÉPUISÉ" : "AJOUTER AU PANIER"}</button>
+        <button onClick={toggleFavorite} aria-label="Enregistrer" className={cn("flex w-[54px] shrink-0 items-center justify-center border transition-colors", isSaved ? "border-mustard text-mustard" : "border-line text-muted hover:border-mustard hover:text-mustard")}>
           <Heart size={20} className={cn(isSaved && "fill-current")} />
         </button>
       </div>
 
       <div className="mt-8 grid gap-3 border-y border-line py-5 text-sm text-muted sm:grid-cols-3">
-        <div className="flex items-center gap-2"><Truck size={16} className="text-mustard" /> Livraison l&apos;Algérie</div>
-        <div className="flex items-center gap-2"><RotateCcw size={16} className="text-mustard" /> 7 jours retour</div>
-        <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-mustard" /> Khlas 3la la livraison</div>
+        <div className="flex items-center gap-2"><Truck size={16} className="text-mustard" /> Livraison en Algérie</div>
+        <div className="flex items-center gap-2"><RotateCcw size={16} className="text-mustard" /> Retour sous 7 jours</div>
+        <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-mustard" /> Paiement à la livraison</div>
       </div>
 
       <div className="mt-6 divide-y divide-line border border-line">

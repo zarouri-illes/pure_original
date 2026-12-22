@@ -5,28 +5,28 @@ import { Package, ShoppingCart, Users, TrendingUp } from "lucide-react";
 import Image from "next/image";
 
 const statCards = [
-  { title: "Total Products", value: "15", icon: Package, color: "text-mustard" },
-  { title: "Total Orders", value: "2", icon: ShoppingCart, color: "text-chalk" },
-  { title: "Customers", value: "2", icon: Users, color: "text-mustard" },
-  { title: "Revenue", value: "19 800 DA", icon: TrendingUp, color: "text-chalk" },
+  { title: "Produits", value: "15", icon: Package, color: "text-mustard" },
+  { title: "Commandes", value: "2", icon: ShoppingCart, color: "text-chalk" },
+  { title: "Clients", value: "2", icon: Users, color: "text-mustard" },
+  { title: "Chiffre d'affaires", value: "19 800 DA", icon: TrendingUp, color: "text-chalk" },
 ];
 
 export default async function AdminDashboardPage() {
   const products = await getProducts({ perPage: 5 });
   const recentOrders = [
-    { id: "o1", number: "PO-20261206-0001", customer: "Demo Customer", total: 12900, status: "DELIVERED", date: "2026-12-01T10:00:00Z" },
-    { id: "o2", number: "PO-20261206-0002", customer: "Walk-in Client", total: 6900, status: "PENDING", date: "2026-12-05T10:00:00Z" },
+    { id: "o1", number: "PO-20261206-0001", customer: "Client Démo", total: 12900, status: "DELIVERED", date: "2026-12-01T10:00:00Z" },
+    { id: "o2", number: "PO-20261206-0002", customer: "Client Passage", total: 6900, status: "PENDING", date: "2026-12-05T10:00:00Z" },
   ];
 
   return (
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Dashboard</p>
-          <h1 className="display text-3xl sm:text-4xl underline-mark inline-block">Store overview</h1>
+          <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Tableau de bord</p>
+          <h1 className="display text-3xl sm:text-4xl underline-mark inline-block">Aperçu de la boutique</h1>
         </div>
         <Link href="/admin/products/new" className="btn-primary text-sm px-4 py-2.5">
-          ADD PRODUCT
+          AJOUTER UN PRODUIT
         </Link>
       </div>
 
@@ -49,10 +49,10 @@ export default async function AdminDashboardPage() {
         <div className="surface-card p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted">Recent products</p>
-              <h2 className="text-lg font-bold text-chalk">Newest arrivals</h2>
+              <p className="text-xs uppercase tracking-wider text-muted">Produits récents</p>
+              <h2 className="text-lg font-bold text-chalk">Dernières arrivées</h2>
             </div>
-            <Link href="/admin/products" className="text-xs font-bold uppercase text-mustard hover:underline">VIEW ALL</Link>
+            <Link href="/admin/products" className="text-xs font-bold uppercase text-mustard hover:underline">VOIR TOUT</Link>
           </div>
           <div className="space-y-4">
             {products.products.map((p) => (
@@ -73,10 +73,10 @@ export default async function AdminDashboardPage() {
         <div className="surface-card p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted">Recent orders</p>
-              <h2 className="text-lg font-bold text-chalk">Latest orders</h2>
+              <p className="text-xs uppercase tracking-wider text-muted">Commandes récentes</p>
+              <h2 className="text-lg font-bold text-chalk">Dernières commandes</h2>
             </div>
-            <Link href="/admin/orders" className="text-xs font-bold uppercase text-mustard hover:underline">VIEW ALL</Link>
+            <Link href="/admin/orders" className="text-xs font-bold uppercase text-mustard hover:underline">VOIR TOUT</Link>
           </div>
           <div className="space-y-4">
             {recentOrders.map((o) => (

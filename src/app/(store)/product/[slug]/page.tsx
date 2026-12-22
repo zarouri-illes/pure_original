@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product || product.status !== "PUBLISHED") return { title: "Product not found" };
+  if (!product || product.status !== "PUBLISHED") return { title: "Produit introuvable" };
   const image = product.images[0]?.imageUrl;
   return {
     title: product.name,
@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     <div className="site-container pb-16">
       <Breadcrumbs
         items={[
-          { label: "CHRI", href: "/shop" },
+          { label: "CATALOGUE", href: "/catalogue" },
           ...(product.category ? [{ label: product.category.name, href: `/category/${product.category.slug}` }] : []),
           { label: product.name },
         ]}
@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {related.length > 0 && (
         <section className="mt-20 sm:mt-24">
-          <SectionHeading eyebrow="kamel el look" title="T9DER T3EJBEK" href="/shop" linkLabel="CHRI KOULCH" />
+          <SectionHeading eyebrow="pour compléter le look" title="ÇA POURRAIT TE PLAIRE" href="/catalogue" linkLabel="VOIR LE CATALOGUE" />
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4">
             {related.map((p, index) => <ProductCard key={p.id} product={p} index={index} />)}
           </div>

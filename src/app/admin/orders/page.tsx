@@ -12,20 +12,20 @@ export default function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Sales</p>
-        <h1 className="display text-3xl underline-mark inline-block sm:text-4xl">Orders</h1>
+        <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Ventes</p>
+        <h1 className="display text-3xl underline-mark inline-block sm:text-4xl">Commandes</h1>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse border border-line text-left">
           <thead>
             <tr className="bg-charcoal">
-              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Order</th>
-              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Customer</th>
+              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Commande</th>
+              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Client</th>
               <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Date</th>
-              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Payment</th>
+              <th className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted">Paiement</th>
               <th className="px-4 py-3 text-right text-xs font-bold uppercase tracking-wider text-muted">Total</th>
-              <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-muted">Status</th>
+              <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider text-muted">Statut</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -59,7 +59,7 @@ export default function AdminOrdersPage() {
       </div>
 
       <p className="text-xs uppercase tracking-wider text-muted">
-        Frontend demo only — no backend connected yet.
+Démo frontend uniquement — aucun backend connecté pour l&apos;instant.
       </p>
     </div>
   );

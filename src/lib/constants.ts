@@ -28,31 +28,31 @@ export const PAYMENT_STATUSES = ["PENDING", "PAID", "FAILED", "REFUNDED"] as con
 
 export const SIZE_MODES = ["NONE", "SINGLE", "MULTIPLE"] as const;
 
-export const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "ONE SIZE"] as const;
+export const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "TAILLE UNIQUE"] as const;
 
 export const CONDITIONS = [
-  "New with tags",
+  "Neuf avec étiquette",
   "Excellent",
-  "Very good",
-  "Good",
-  "Fair / worn",
+  "Très bon",
+  "Bon",
+  "Correct / usé",
 ] as const;
 
 export const STATUS_LABELS: Record<string, string> = {
-  PENDING: "Pending confirmation",
-  CONFIRMED: "Confirmed",
-  PROCESSING: "Processing",
-  READY: "Ready / dispatched",
-  SHIPPED: "Shipped / out for delivery",
-  DELIVERED: "Delivered",
-  CANCELLED: "Cancelled",
-  RETURNED: "Returned / refunded",
+  PENDING: "En attente de confirmation",
+  CONFIRMED: "Confirmée",
+  PROCESSING: "En préparation",
+  READY: "Prête / expédiée",
+  SHIPPED: "Expédiée / en cours de livraison",
+  DELIVERED: "Livrée",
+  CANCELLED: "Annulée",
+  RETURNED: "Retournée / remboursée",
 };
 
 export const PAYMENT_LABELS: Record<string, string> = {
-  COD: "Cash on delivery",
-  ONLINE: "Online payment",
-  BANK_TRANSFER: "Bank transfer",
+  COD: "Paiement à la livraison",
+  ONLINE: "Paiement en ligne",
+  BANK_TRANSFER: "Virement bancaire",
 };
 
 export const ALLOWED_TRANSITIONS: Record<string, string[]> = {

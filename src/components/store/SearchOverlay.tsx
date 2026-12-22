@@ -72,7 +72,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Search products"
+      aria-label="Rechercher des produits"
     >
       <motion.div
         className="h-fit w-full max-w-2xl border border-line bg-charcoal"
@@ -95,27 +95,27 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                 window.location.href = `/search?q=${encodeURIComponent(query.trim())}`;
               }
             }}
-            placeholder="Search vintage, graphic tees, denim…"
+            placeholder="Rechercher vintage, t-shirts graphiques, denim…"
             className="flex-1 bg-transparent text-lg text-chalk outline-none placeholder:text-muted/60"
-            aria-label="Search products"
+            aria-label="Rechercher des produits"
           />
-          <button onClick={onClose} aria-label="Close search" className="text-muted hover:text-chalk">
+          <button onClick={onClose} aria-label="Fermer la recherche" className="text-muted hover:text-chalk">
             <X size={22} />
           </button>
         </div>
 
         <div className="max-h-[60vh] overflow-y-auto p-3">
-          {loading && <p className="p-6 text-center text-sm text-muted">Searching the rack…</p>}
+          {loading && <p className="p-6 text-center text-sm text-muted">Recherche dans le catalogue…</p>}
           {!loading && query.trim().length < 2 && (
             <div className="p-8 text-center">
-              <p className="hand text-2xl text-mustard">What are you hunting for?</p>
-              <p className="mt-2 text-sm text-muted">Try “denim”, “hoodie”, “graphic” or a brand.</p>
+              <p className="hand text-2xl text-mustard">Tu cherches quoi ?</p>
+              <p className="mt-2 text-sm text-muted">Essaie « denim », « hoodie », « graphique » ou une marque.</p>
             </div>
           )}
           {!loading && query.trim().length >= 2 && results.length === 0 && (
             <div className="p-8 text-center">
-              <p className="display text-2xl text-chalk">NO MATCHES</p>
-              <p className="mt-2 text-sm text-muted">Nothing by that name. Try a different word.</p>
+              <p className="display text-2xl text-chalk">AUCUN RÉSULTAT</p>
+              <p className="mt-2 text-sm text-muted">Rien à ce nom. Essaie un autre mot.</p>
             </div>
           )}
           {!loading && results.length > 0 && (
@@ -136,7 +136,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                     </div>
                     <div className="text-right">
                       <p className="text-sm font-bold text-mustard">{formatMoney(product.price)}</p>
-                      {product.stock === 0 && <p className="text-[10px] uppercase text-danger">Sold out</p>}
+                      {product.stock === 0 && <p className="text-[10px] uppercase text-danger">Épuisé</p>}
                     </div>
                     <ArrowUpRight size={18} className="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-mustard" />
                   </Link>
@@ -148,7 +148,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                   onClick={onClose}
                   className="btn-outline w-full"
                 >
-                  SEE ALL RESULTS <ArrowUpRight size={15} />
+                  VOIR TOUS LES RÉSULTATS <ArrowUpRight size={15} />
                 </Link>
               </li>
             </ul>
@@ -163,7 +163,7 @@ export function SearchTrigger({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      aria-label="Search"
+      aria-label="Rechercher"
       className="relative flex h-10 w-10 items-center justify-center border border-line text-chalk transition-colors hover:border-mustard hover:text-mustard"
     >
       <Search size={19} />

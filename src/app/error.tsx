@@ -17,9 +17,9 @@ export default function GlobalError({
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
       <AlertTriangle size={40} className="text-danger" />
-      <h1 className="display mt-6 text-4xl">SOMETHING WENT WRONG</h1>
-      <p className="mt-3 max-w-md text-sm text-muted">We couldn&apos;t load this page. Your bag and orders are safe — try again.</p>
-      <button onClick={reset} className="btn-primary mt-8">TRY AGAIN</button>
+      <h1 className="display mt-6 text-4xl">UNE ERREUR EST SURVENUE</h1>
+      <p className="mt-3 max-w-md text-sm text-muted">Nous n&apos;avons pas pu charger cette page. Ton panier et tes commandes sont en sécurité — réessaie.</p>
+      <button onClick={reset} className="btn-primary mt-8">RÉESSAYER</button>
     </div>
   );
 }

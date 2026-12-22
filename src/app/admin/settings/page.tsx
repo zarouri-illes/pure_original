@@ -12,42 +12,42 @@ export default function AdminSettingsPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Settings saved (demo only — no backend connected yet).");
+    alert("Paramètres enregistrés (démo uniquement — aucun backend connecté pour l'instant).");
   };
 
   return (
     <form onSubmit={handleSubmit} className="max-w-3xl space-y-6">
       <div>
         <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Configuration</p>
-        <h1 className="display text-3xl underline-mark inline-block sm:text-4xl">Settings</h1>
+        <h1 className="display text-3xl underline-mark inline-block sm:text-4xl">Paramètres</h1>
       </div>
 
       <section className="surface-card space-y-4 p-6">
-        <h2 className="display text-lg text-chalk">Store</h2>
+        <h2 className="display text-lg text-chalk">Boutique</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Store name" value={form.name} onChange={(v) => setForm((p) => ({ ...p, name: v }))} />
-          <Field label="Email" value={form.email} onChange={(v) => setForm((p) => ({ ...p, email: v }))} />
-          <Field label="Phone" value={form.phone} onChange={(v) => setForm((p) => ({ ...p, phone: v }))} />
-          <Field label="Address" value={form.address} onChange={(v) => setForm((p) => ({ ...p, address: v }))} />
-          <Field label="Currency" value={form.currency} onChange={(v) => setForm((p) => ({ ...p, currency: v }))} />
-          <Field label="Business hours" value={form.businessHours} onChange={(v) => setForm((p) => ({ ...p, businessHours: v }))} />
+          <Field label="Nom de la boutique" value={form.name} onChange={(v) => setForm((p) => ({ ...p, name: v }))} />
+          <Field label="E-mail" value={form.email} onChange={(v) => setForm((p) => ({ ...p, email: v }))} />
+          <Field label="Téléphone" value={form.phone} onChange={(v) => setForm((p) => ({ ...p, phone: v }))} />
+          <Field label="Adresse" value={form.address} onChange={(v) => setForm((p) => ({ ...p, address: v }))} />
+          <Field label="Devise" value={form.currency} onChange={(v) => setForm((p) => ({ ...p, currency: v }))} />
+          <Field label="Horaires d'ouverture" value={form.businessHours} onChange={(v) => setForm((p) => ({ ...p, businessHours: v }))} />
         </div>
       </section>
 
       <section className="surface-card space-y-4 p-6">
-        <h2 className="display text-lg text-chalk">Shipping & payments</h2>
+        <h2 className="display text-lg text-chalk">Livraison & paiements</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Flat rate" value={String(form.shippingFlatRate)} onChange={(v) => setForm((p) => ({ ...p, shippingFlatRate: Number(v) }))} />
-          <Field label="Free shipping threshold" value={String(form.freeShippingThreshold)} onChange={(v) => setForm((p) => ({ ...p, freeShippingThreshold: Number(v) }))} />
+          <Field label="Frais fixes" value={String(form.shippingFlatRate)} onChange={(v) => setForm((p) => ({ ...p, shippingFlatRate: Number(v) }))} />
+          <Field label="Seuil de livraison gratuite" value={String(form.freeShippingThreshold)} onChange={(v) => setForm((p) => ({ ...p, freeShippingThreshold: Number(v) }))} />
         </div>
         <div className="flex flex-wrap gap-6 pt-2">
-          <Toggle label="Cash on delivery" checked={form.codEnabled} onChange={(v) => setForm((p) => ({ ...p, codEnabled: v }))} />
-          <Toggle label="Online payments" checked={form.onlinePaymentsEnabled} onChange={(v) => setForm((p) => ({ ...p, onlinePaymentsEnabled: v }))} />
+          <Toggle label="Paiement à la livraison" checked={form.codEnabled} onChange={(v) => setForm((p) => ({ ...p, codEnabled: v }))} />
+          <Toggle label="Paiements en ligne" checked={form.onlinePaymentsEnabled} onChange={(v) => setForm((p) => ({ ...p, onlinePaymentsEnabled: v }))} />
         </div>
       </section>
 
       <section className="surface-card space-y-4 p-6">
-        <h2 className="display text-lg text-chalk">Social</h2>
+        <h2 className="display text-lg text-chalk">Réseaux sociaux</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Instagram" value={form.social.instagram} onChange={(v) => update("social", "instagram", v)} />
           <Field label="Facebook" value={form.social.facebook} onChange={(v) => update("social", "facebook", v)} />
@@ -58,12 +58,12 @@ export default function AdminSettingsPage() {
 
       <div className="flex items-center gap-4 pt-2">
         <button type="submit" className="btn-primary inline-flex items-center gap-2 px-5 py-2.5">
-          <Save size={18} /> Save settings
+          <Save size={18} /> Enregistrer les paramètres
         </button>
       </div>
 
       <p className="text-xs uppercase tracking-wider text-muted">
-        Frontend demo only — no backend connected yet.
+        Démo frontend uniquement — aucun backend connecté pour l&apos;instant.
       </p>
     </form>
   );

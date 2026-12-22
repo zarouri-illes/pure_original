@@ -16,10 +16,10 @@ export default async function AdminProductEditPage({ params }: { params: Promise
           </Link>
           <div>
             <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Catalogue</p>
-            <h1 className="display text-2xl sm:text-3xl underline-mark inline-block">Product not found</h1>
+            <h1 className="display text-2xl sm:text-3xl underline-mark inline-block">Produit introuvable</h1>
           </div>
         </div>
-        <p className="mt-6 text-muted">No product with that ID exists.</p>
+        <p className="mt-6 text-muted">Aucun produit n&apos;existe avec cet identifiant.</p>
       </div>
     );
   }
@@ -32,7 +32,7 @@ export default async function AdminProductEditPage({ params }: { params: Promise
         </Link>
         <div>
           <p className="eyebrow text-sm uppercase tracking-[0.14em] text-muted">Catalogue</p>
-          <h1 className="display text-2xl sm:text-3xl underline-mark inline-block">Edit product</h1>
+          <h1 className="display text-2xl sm:text-3xl underline-mark inline-block">Modifier le produit</h1>
         </div>
       </div>
 
